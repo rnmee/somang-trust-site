@@ -321,6 +321,34 @@
   #ekg-2026-11-20-trust-vote > p:not(:first-child) > strong{display:block;color:var(--gold);margin-bottom:6px;}
   @media(max-width:860px){#ekg-2026-11-20-trust-vote:not(.hq-node){width:calc(100% - 44px);}}
 </style>
+
+<style id="yulgok-layout-refinement">
+  main.wrap{max-width:1180px;padding-inline:clamp(18px,4vw,44px);}
+  .hero{min-height:0;padding:clamp(32px,6vw,72px) 0 32px;}
+  h1#name{font-size:clamp(64px,12vw,160px);line-height:1;}
+  .hero .meta{margin-top:24px;gap:12px 24px;}
+  .yulgok-lead{max-width:78ch;line-height:1.75;}
+  .archive-jump{max-height:11rem;overflow:auto;padding:12px 8px 12px 0;border-block:1px solid var(--lr-rule,rgba(243,236,221,.22));}
+  .archive-jump a{color:var(--ivory-mid);line-height:1.5;}
+  main.wrap .collab,main.wrap .record,main.wrap .ekg,main.wrap .line-record{margin:24px 0;padding:clamp(18px,3vw,32px);border:1px solid rgba(243,236,221,.20);border-radius:6px;min-width:0;}
+  main.wrap .line-record .collab,main.wrap .line-record .record,main.wrap .line-record .ekg{padding:20px 0;border:0;border-top:1px solid var(--lr-rule);border-radius:0;}
+  main.wrap .collab-head,main.wrap .record-head{max-width:78ch;}
+  main.wrap .collab-head h2,main.wrap .record-head h2{font-size:clamp(26px,3.5vw,42px);line-height:1.18;overflow-wrap:anywhere;}
+  main.wrap .hq-node,main.wrap .node{max-width:78ch;border-radius:4px;overflow-wrap:anywhere;}
+  main.wrap .collab > p,main.wrap .collab > ul,main.wrap .collab > ol{max-width:78ch;margin-bottom:1rem;line-height:1.75;}
+  main.wrap .line-record{font-family:var(--body);}
+  main.wrap .line-record h2,main.wrap .line-record h3{font-family:var(--display);}
+  main.wrap .line-record .lr-graph-box{background:#182640;}
+  #line-graph-yulgok .ev.dim{opacity:1;}
+  #line-graph-yulgok .ev .t{fill:#fffaf0;font-family:var(--body);}
+  #line-graph-yulgok .ev .g{fill:#d3c8b2;font-family:var(--body);}
+  #line-graph-yulgok .ev.sel .t,#line-graph-yulgok .ev:hover .t{fill:var(--gold);}
+  #line-graph-yulgok .edge{opacity:.45;}
+  #line-graph-yulgok .edge.on{opacity:1;}
+  #line-graph-yulgok .lr-graph-box{max-height:70vh;overflow:auto;}
+  #line-graph-yulgok .detail{background:#182640;}
+  @media(max-width:700px){main.wrap .hq-node-head,main.wrap .hq-node-meta,main.wrap .hq-node-body{padding-inline:14px;}main.wrap .node dl{grid-template-columns:1fr;}main.wrap .creed,main.wrap .first{grid-template-columns:1fr;gap:20px;}}
+</style>
 </head>
 <body>
 <div class="light" aria-hidden="true"></div>
