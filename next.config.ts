@@ -16,6 +16,7 @@ const nextConfig: NextConfig = {
   async rewrites() {
     return [
       { source: "/index.html", destination: "/" },
+      { source: "/featured-ekg", destination: "/featured-ekg.html" },
       { source: "/research", destination: "/tn-2026-01.html" },
       { source: "/tn-2026-01", destination: "/tn-2026-01.html" },
       { source: "/air-quality-note", destination: "/air-quality-note.html" },
