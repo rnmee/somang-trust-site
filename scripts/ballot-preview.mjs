@@ -39,7 +39,9 @@ function asD1(sqlite) {
 
 const sqlite = new DatabaseSync(":memory:");
 sqlite.exec("PRAGMA foreign_keys = ON");
-sqlite.exec(readFileSync(new URL("../migrations/0001_ballot_box.sql", import.meta.url), "utf8"));
+for (const file of ["0001_ballot_box.sql", "0002_roster_counters_publish.sql"]) {
+  sqlite.exec(readFileSync(new URL(`../migrations/${file}`, import.meta.url), "utf8"));
+}
 const env = {
   BALLOT_DB: asD1(sqlite),
   BALLOT_SEAL_KEY: Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("hex"),
@@ -73,9 +75,13 @@ const store = createStore(env.BALLOT_DB);
 const tokens = [];
 for (let seat = 1; seat <= 20; seat++) {
   const token = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
-  await store.insertToken(seat, await sha256Hex(token), now.toISOString());
+  await store.insertToken(seat, await sha256Hex(token), now.toISOString(), "seat");
   tokens.push(token);
 }
+const counter1 = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
+const counter2 = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
+await store.insertToken(1, await sha256Hex(counter1), now.toISOString(), "counter1");
+await store.insertToken(14, await sha256Hex(counter2), now.toISOString(), "counter2");
 
 await call("/ballot-box/op/new", {
   method: "POST",
@@ -110,10 +116,11 @@ await call("/ballot-box/op/new", {
 
 const base = `http://${HOST}:${PORT}`;
 console.log(`Seat 1  ${base}/ballot-box/s/${tokens[0]}`);
+console.log(`First   ${base}/ballot-box/c/${counter1}`);
+console.log(`Second  ${base}/ballot-box/c/${counter2}/b/1/second`);
 console.log(`Ballots ${base}/ballot-box/op`);
 console.log(`Open    ${base}/ballot-box/op/b/2`);
 console.log(`Closed  ${base}/ballot-box/op/b/1`);
-console.log(`Second  ${base}/ballot-box/op/b/1/second`);
 
 function readRaw(req) {
   return new Promise((resolve, reject) => {

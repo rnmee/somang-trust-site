@@ -124,7 +124,7 @@ export function createStore(db) {
         .prepare(
           `SELECT id, ballot_id, revision, title, deadline_at_utc, relay_grace_hours, status,
                   roster_version_id, first_counter_seat, second_counter_seat, fallback_second_counter_seat,
-                  second_count_cutoff_at_utc, superseded_by_revision, created_at_utc
+                  second_count_cutoff_at_utc, superseded_by_revision, published_at_utc, created_at_utc
            FROM ballot ORDER BY id DESC`,
         )
         .all();
@@ -136,7 +136,7 @@ export function createStore(db) {
         .prepare(
           `SELECT id, ballot_id, revision, title, proposal_md, deadline_at_utc, relay_grace_hours, status,
                   roster_version_id, first_counter_seat, second_counter_seat, fallback_second_counter_seat,
-                  second_count_cutoff_at_utc, superseded_by_revision, ballot_seal_hash, created_at_utc
+                  second_count_cutoff_at_utc, superseded_by_revision, ballot_seal_hash, published_at_utc, created_at_utc
            FROM ballot WHERE id = ?`,
         )
         .bind(id)
@@ -161,10 +161,10 @@ export function createStore(db) {
       return resultRows(result);
     },
 
-    async seatByHash(tokenHash, nowIso) {
+    async tokenByHash(tokenHash, nowIso) {
       return db
         .prepare(
-          `SELECT id, seat_no, expires_at_utc FROM seat_token
+          `SELECT id, seat_no, role, expires_at_utc FROM seat_token
            WHERE token_hash = ? AND revoked_at IS NULL
              AND (expires_at_utc IS NULL OR expires_at_utc > ?)`,
         )
@@ -172,16 +172,16 @@ export function createStore(db) {
         .first();
     },
 
-    async insertToken(seatNo, tokenHash, at) {
+    async insertToken(seatNo, tokenHash, at, role = "seat") {
       await db
-        .prepare("INSERT INTO seat_token (seat_no, token_hash, created_at_utc) VALUES (?, ?, ?)")
-        .bind(seatNo, tokenHash, at)
+        .prepare("INSERT INTO seat_token (seat_no, token_hash, role, created_at_utc) VALUES (?, ?, ?, ?)")
+        .bind(seatNo, tokenHash, role, at)
         .run();
     },
 
     async revokeSeat(seatNo, at) {
       await db
-        .prepare("UPDATE seat_token SET revoked_at = ? WHERE seat_no = ? AND revoked_at IS NULL")
+        .prepare("UPDATE seat_token SET revoked_at = ? WHERE seat_no = ? AND role = 'seat' AND revoked_at IS NULL")
         .bind(at, seatNo)
         .run();
     },
@@ -325,16 +325,26 @@ export function createStore(db) {
         .run();
     },
 
+    async publish(ballotPk, at) {
+      await db
+        .prepare(
+          "UPDATE ballot SET published_at_utc = ?, status = 'published' WHERE id = ? AND published_at_utc IS NULL",
+        )
+        .bind(at, ballotPk)
+        .run();
+    },
+
     async audit(event) {
       await db
         .prepare(
-          `INSERT INTO audit_event (at_utc, actor_role, actor_seat, ballot_pk, seat_no, action, hash_ref)
-           VALUES (?, ?, ?, ?, ?, ?, ?)`,
+          `INSERT INTO audit_event (at_utc, actor_role, actor_seat, actor_email, ballot_pk, seat_no, action, hash_ref)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
         )
         .bind(
           event.at,
           event.actor_role,
           event.actor_seat ?? null,
+          event.actor_email ?? null,
           event.ballot_pk ?? null,
           event.seat_no ?? null,
           event.action,
@@ -346,7 +356,7 @@ export function createStore(db) {
     async auditFor(ballotPk) {
       const result = await db
         .prepare(
-          `SELECT at_utc, actor_role, actor_seat, seat_no, action, hash_ref
+          `SELECT at_utc, actor_role, actor_seat, actor_email, seat_no, action, hash_ref
            FROM audit_event WHERE ballot_pk = ? ORDER BY id DESC LIMIT 200`,
         )
         .bind(ballotPk)

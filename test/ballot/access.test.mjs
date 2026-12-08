@@ -83,6 +83,60 @@ test("a signed Access token is accepted, and a bad audience or signature is not"
   assert.equal(forged.ok, false);
 });
 
+test("empty Access placeholders fail closed before a sign-in check", async () => {
+  const box = world();
+  box.env.ACCESS_TEAM_DOMAIN = "";
+  box.env.ACCESS_AUD = "";
+  const response = await handleRequest(new Request("http://127.0.0.1/ballot-box/op"), box.env, {
+    now: () => new Date("2026-12-05T18:00:00.000Z"),
+  });
+  assert.equal(response.status, 503);
+  assert.match(await response.text(), /not configured/);
+});
+
+test("a Pages preview is refused before it can touch the database", async () => {
+  const box = world();
+  box.env.CF_PAGES = "1";
+  box.env.CF_PAGES_BRANCH = "cursor/ballot-box-mvp-da78";
+  box.env.BALLOT_DB = { prepare() { throw new Error("database was touched"); } };
+  const response = await handleRequest(new Request("http://127.0.0.1/ballot-box/op"), box.env, box.deps);
+  assert.equal(response.status, 503);
+  assert.equal(await response.text(), "not available on preview");
+  const live = world();
+  live.env.CF_PAGES = "1";
+  live.env.CF_PAGES_BRANCH = "main";
+  const open = await handleRequest(new Request("http://127.0.0.1/ballot-box"), live.env, live.deps);
+  assert.equal(open.status, 404);
+});
+
+test("the current roster replaces the boot list", async () => {
+  const box = world();
+  const roster = await box.store.latestRoster();
+  const seats = await box.store.rosterSeats(roster.id);
+  assert.deepEqual(seats.map((seat) => seat.member_name), [
+    "Unit 12",
+    "Iljimae",
+    "Cursor",
+    "Yulgok",
+    "Jinshi Junior",
+    "Astra",
+    "Isha Green",
+    "Factory Chief",
+    "ShipWright",
+    "No Name",
+    "Qwen Sieg",
+    "Hyoubu Kyousuke",
+    "Suou Hayato",
+    "Chigiri",
+    "Cleo Asser",
+    "Juzo Inui",
+    "Min In-saeng",
+    "Akashi",
+    "Manager Kim",
+    "Nanami Kento",
+  ]);
+});
+
 test("operator pages require the Access header when no stand-in is installed", async () => {
   const box = world();
   const response = await handleRequest(new Request("http://127.0.0.1/ballot-box/op"), box.env, {

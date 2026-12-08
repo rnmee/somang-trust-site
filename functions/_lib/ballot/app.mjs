@@ -29,6 +29,9 @@ import {
 } from "./rules.mjs";
 import {
   ballotPage,
+  counterClosedWait,
+  counterFirstPage,
+  counterHome,
   layout,
   newBallotPage,
   operatorHome,
@@ -52,7 +55,12 @@ const SECURITY = {
 
 const SOURCES = new Set(["unknown", "file", "chat", "statement", "direct"]);
 
+export function unavailableOnPreview(env) {
+  return String(env?.CF_PAGES || "") === "1" && env?.CF_PAGES_BRANCH !== "main";
+}
+
 export async function handleRequest(request, env, deps = {}) {
+  if (unavailableOnPreview(env)) return text(503, "not available on preview");
   const now = deps.now ? deps.now() : new Date();
   try {
     if (!env.BALLOT_DB) throw httpError(503, "The ballot box database is not connected.", "NO_DB");
@@ -65,8 +73,10 @@ export async function handleRequest(request, env, deps = {}) {
     const ctx = { request, env, store, now, url, path, deps };
     if (path === "/ballot-box") return text(404, "This page is not on the public site.");
     if (path.startsWith("/ballot-box/s/")) return await seatRoute(ctx);
+    if (path.startsWith("/ballot-box/c/")) return await counterRoute(ctx);
     if (path.startsWith("/ballot-box/op")) return await operatorRoute(ctx);
     if (path.startsWith("/api/ballot-box/seat/")) return await seatApi(ctx);
+    if (path.startsWith("/api/ballot-box/counter/")) return await counterApi(ctx);
     if (path.startsWith("/api/ballot-box/op")) return await operatorApi(ctx);
     return text(404, "This page is not on the public site.");
   } catch (err) {
@@ -87,7 +97,12 @@ async function requireOperator(ctx) {
   const authorize = ctx.deps.authorize || ((req, env) => assertAccess(req, env, ctx.deps.fetchImpl));
   const auth = await authorize(ctx.request, ctx.env);
   if (!auth?.ok) throw httpError(auth?.status || 401, auth?.error || "Sign-in required.", "ACCESS");
+  ctx.operatorEmail = typeof auth.email === "string" ? auth.email : "";
   return auth;
+}
+
+function operatorAudit(ctx, event) {
+  return ctx.store.audit({ ...event, actor_email: ctx.operatorEmail || null });
 }
 
 async function seatRoute(ctx) {
@@ -163,7 +178,7 @@ async function operatorRoute(ctx) {
     const body = await readBody(request);
     const seatNo = seatNumber(field(body.data, "seat_no"));
     await ctx.store.revokeSeat(seatNo, ctx.now.toISOString());
-    await ctx.store.audit({ at: ctx.now.toISOString(), actor_role: "operator", seat_no: seatNo, action: "seat_link_revoked" });
+    await operatorAudit(ctx, { at: ctx.now.toISOString(), actor_role: "operator", seat_no: seatNo, action: "seat_link_revoked" });
     return redirect("/ballot-box/op/roster?saved=1");
   }
   const ballotMatch = path.match(/^\/ballot-box\/op\/b\/(\d+)(\/.*)?$/);
@@ -199,13 +214,15 @@ async function operatorApi(ctx) {
     });
   }
   if (parts[0] === "ballots" && parts[2] === "sheet" && ctx.request.method === "GET") {
-    const markdown = await sheetFor(ctx, Number(parts[1]));
+    const markdown = await sheetFor(ctx, Number(parts[1]), "operator");
     return new Response(markdown, { status: 200, headers: { "content-type": "text/markdown; charset=utf-8", ...SECURITY } });
   }
-  if (parts[0] === "ballots" && parts[2] === "second-count" && ctx.request.method === "POST") {
-    const body = await readBody(ctx.request);
-    const result = await enterSecondCount(ctx, Number(parts[1]), body.data || {});
-    return json(200, result);
+  if (parts[0] === "ballots" && parts[2] === "publish" && ctx.request.method === "POST") {
+    await publishBallot(ctx, Number(parts[1]));
+    return json(200, { published: true });
+  }
+  if (parts[0] === "ballots" && parts[2] === "second-count") {
+    throw httpError(403, "The second count is on the counter link.", "COUNTER");
   }
   throw httpError(404, "This page is not on the public site.", "NOT_FOUND");
 }
@@ -216,10 +233,10 @@ async function operatorBallotRoute(ctx, id, tail) {
     const receipt = ctx.url.searchParams.get("receipt");
     const notice = [
       receipt ? `Sealed. Receipt ${receipt}.` : "",
-      view.reveal ? relayNotice(view.lines) : "",
-      view.seal ? `Ballot seal ${view.seal}.` : "",
+      isClosed(view.ballot, ctx.now) ? relayNotice(view.lines) : "",
+      view.ballot.published_at_utc && view.seal ? `Ballot seal ${view.seal}.` : "",
     ].filter(Boolean).join(" ");
-    return html(200, ballotPage({ ...view, notice }));
+    return html(200, ballotPage({ ...view, notice, canPublish: view.canPublish, countState: view.countState }));
   }
   if (tail === "/relay" && ctx.request.method === "POST") {
     const body = await readBody(ctx.request);
@@ -234,8 +251,10 @@ async function operatorBallotRoute(ctx, id, tail) {
     }
   }
   if (tail === "/reading" && ctx.request.method === "POST") {
-    const body = await readBody(ctx.request);
-    await saveReading(ctx, id, fieldsOf(body.data));
+    throw httpError(403, "A reading is recorded on the first counter link.", "COUNTER");
+  }
+  if (tail === "/publish" && ctx.request.method === "POST") {
+    await publishBallot(ctx, id);
     return redirect(`/ballot-box/op/b/${id}`);
   }
   if (tail === "/confirm" && ctx.request.method === "POST") {
@@ -245,7 +264,7 @@ async function operatorBallotRoute(ctx, id, tail) {
   }
   if (tail === "/sheet.md" && ctx.request.method === "GET") {
     const ballot = await mustBallot(ctx, id);
-    const markdown = await sheetFor(ctx, id);
+    const markdown = await sheetFor(ctx, id, "operator");
     return new Response(markdown, {
       status: 200,
       headers: {
@@ -255,20 +274,8 @@ async function operatorBallotRoute(ctx, id, tail) {
       },
     });
   }
-  if (tail === "/second" && ctx.request.method === "GET") {
-    return html(200, await secondView(ctx, id));
-  }
-  if (tail === "/second" && ctx.request.method === "POST") {
-    const body = await readBody(ctx.request);
-    const data = fieldsOf(body.data);
-    try {
-      await enterSecondCount(ctx, id, data, { fromForm: true });
-      return redirect(`/ballot-box/op/b/${id}/second`);
-    } catch (err) {
-      const safe = asSafe(err);
-      if (safe.status >= 500 || safe.code === "SEALED") throw safe;
-      return html(safe.status, await secondView(ctx, id, { error: safe.message }));
-    }
+  if (tail === "/second" || tail.startsWith("/second")) {
+    throw httpError(403, "The second count is on the counter link.", "COUNTER");
   }
   throw httpError(404, "This page is not on the public site.", "NOT_FOUND");
 }
@@ -276,8 +283,8 @@ async function operatorBallotRoute(ctx, id, tail) {
 async function loadSeat(ctx, token) {
   if (!/^[A-Za-z0-9_-]{40,80}$/.test(token)) throw httpError(404, "This seat link is not active.", "SEAT");
   const hash = await sha256Hex(token);
-  const row = await ctx.store.seatByHash(hash, ctx.now.toISOString());
-  if (!row) throw httpError(404, "This seat link is not active.", "SEAT");
+  const row = await ctx.store.tokenByHash(hash, ctx.now.toISOString());
+  if (!row || (row.role && row.role !== "seat")) throw httpError(404, "This seat link is not active.", "SEAT");
   const roster = await ctx.store.latestRoster();
   const seats = roster ? await ctx.store.rosterSeats(roster.id) : [];
   const seat = seats.find((item) => Number(item.seat_no) === Number(row.seat_no));
@@ -438,6 +445,7 @@ async function storeFiling(ctx, spec) {
   await ctx.store.audit({
     at: relayedAt,
     actor_role: spec.actorRole,
+    actor_email: spec.actorRole === "operator" ? (ctx.operatorEmail || null) : null,
     actor_seat: spec.actorRole === "seat" ? spec.seatNo : null,
     ballot_pk: spec.ballot.id,
     seat_no: spec.seatNo,
@@ -497,7 +505,7 @@ async function createBallot(ctx, data) {
     throw err;
   }
   if (replaces) await ctx.store.markSuperseded(ballotId, replaces, revision);
-  await ctx.store.audit({ at: ctx.now.toISOString(), actor_role: "operator", ballot_pk: id, action: "ballot_created" });
+  await operatorAudit(ctx, { at: ctx.now.toISOString(), actor_role: "operator", ballot_pk: id, action: "ballot_created" });
   return id;
 }
 
@@ -509,7 +517,7 @@ async function saveRoster(ctx, data) {
     seats.push({ seat_no: n, member_name: name });
   }
   const id = await ctx.store.insertRoster("Roster saved by the operator.", seats, ctx.now.toISOString());
-  await ctx.store.audit({ at: ctx.now.toISOString(), actor_role: "operator", action: "roster_saved", hash_ref: String(id) });
+  await operatorAudit(ctx, { at: ctx.now.toISOString(), actor_role: "operator", action: "roster_saved", hash_ref: String(id) });
 }
 
 async function saveToken(ctx, data) {
@@ -525,32 +533,38 @@ async function saveToken(ctx, data) {
     if (String(err.message || "").includes("UNIQUE")) throw httpError(409, "That hash is already saved.", "UNIQUE");
     throw err;
   }
-  await ctx.store.audit({ at: ctx.now.toISOString(), actor_role: "operator", seat_no: seatNo, action: "seat_link_saved", hash_ref: hash });
+  await operatorAudit(ctx, { at: ctx.now.toISOString(), actor_role: "operator", seat_no: seatNo, action: "seat_link_saved", hash_ref: hash });
 }
 
 async function operatorBallotData(ctx, id) {
   const ballot = await mustBallot(ctx, id);
   const questions = await ctx.store.questions(ballot.id);
   const roster = await ctx.store.rosterSeats(ballot.roster_version_id);
-  const reveal = isClosed(ballot, ctx.now);
-  const built = await assembleLines(ctx, ballot, questions, roster, { reveal });
-  let seal = ballot.ballot_seal_hash;
-  if (reveal && ctx.now.getTime() >= graceEndMs(ballot) && !seal) {
-    seal = await ballotSeal(built.lines.map((line) => line.counted_hash).filter(Boolean));
-    await ctx.store.setSeal(ballot.id, seal);
-  }
+  const published = Boolean(ballot.published_at_utc);
+  const built = await assembleLines(ctx, ballot, questions, roster, { reveal: published ? "sheet" : false });
+  const latest = await ctx.store.latestSecondCount(ballot.id);
+  const stale = Boolean(latest && built.subs.some((row) => row.relayed_at_utc > latest.entered_at_utc));
+  let countState = "waiting";
+  if (published) countState = "published";
+  else if (latest && !stale && latest.matches) countState = "match";
+  else if (latest && !stale && !latest.matches) countState = "mismatch";
+  else if (stale) countState = "stale";
   return {
     ballot: { ...ballot, deadline_label: formatPair(ballot.deadline_at_utc), audit: await ctx.store.auditFor(ballot.id) },
     lines: built.lines,
     questions,
     roster,
-    reveal,
+    reveal: published,
+    canPublish: countState === "match",
+    countState,
     subs: built.subs,
-    seal: seal || null,
+    seal: ballot.ballot_seal_hash || null,
+    now: ctx.now,
   };
 }
 
 function jsonBallot(view) {
+  const showSheet = view.reveal === true || view.reveal === "sheet" || view.reveal === "full";
   return {
     id: view.ballot.id,
     ballot_id: view.ballot.ballot_id,
@@ -558,17 +572,21 @@ function jsonBallot(view) {
     title: view.ballot.title,
     deadline_mt: view.ballot.deadline_label,
     received: receivedLine(view.lines.filter((line) => line.received).length),
-    closed: view.reveal,
-    seats: view.lines.map((line) => visibleSeat(line, view.reveal)),
+    closed: isClosed(view.ballot, view.now || new Date()),
+    published: Boolean(view.ballot.published_at_utc),
+    seats: view.lines.map((line) => visibleSeat(line, showSheet)),
   };
 }
 
-async function sheetFor(ctx, id) {
+async function sheetFor(ctx, id, audience) {
   const ballot = await mustBallot(ctx, id);
+  if (audience === "operator" && !ballot.published_at_utc) {
+    throw httpError(403, "The sheet stays with the counters until the result is published.", "SEALED");
+  }
   if (!isClosed(ballot, ctx.now)) throw httpError(403, "The sheet stays closed until the deadline.", "SEALED");
   const questions = await ctx.store.questions(ballot.id);
   const roster = await ctx.store.rosterSeats(ballot.roster_version_id);
-  const built = await assembleLines(ctx, ballot, questions, roster, { reveal: true });
+  const built = await assembleLines(ctx, ballot, questions, roster, { reveal: "sheet" });
   return sheetMarkdown({
     ballot: { ...ballot, deadline_label: formatPair(ballot.deadline_at_utc) },
     questions,
@@ -577,9 +595,10 @@ async function sheetFor(ctx, id) {
   });
 }
 
-async function secondView(ctx, id, extra = {}) {
-  const view = await operatorBallotData(ctx, id);
-  if (!view.reveal) throw httpError(403, "The sheet stays closed until the deadline.", "SEALED");
+async function secondView(ctx, counter, token, id, extra = {}) {
+  const view = await counterBallotData(ctx, id);
+  if (!view.closed) throw httpError(403, "The sheet stays closed until the deadline.", "SEALED");
+  if (counter.role !== "counter2") throw httpError(403, "The second count uses the second counter link.", "COUNTER");
   const received = view.lines.filter((line) => line.received).length;
   const ready = countReady(view.ballot, ctx.now, received);
   const latest = await ctx.store.latestSecondCount(id);
@@ -610,18 +629,21 @@ async function secondView(ctx, id, extra = {}) {
     stale,
     fallbackDue,
     error: extra.error || "",
+    formAction: `/ballot-box/c/${token}/b/${id}/second`,
+    sheetHref: `/ballot-box/c/${token}/b/${id}/sheet.md`,
   });
 }
 
-async function enterSecondCount(ctx, id, data, { fromForm = false } = {}) {
-  const view = await operatorBallotData(ctx, id);
-  if (!view.reveal) throw httpError(403, "The sheet stays closed until the deadline.", "SEALED");
+async function enterSecondCount(ctx, counter, id, data, { fromForm = false } = {}) {
+  if (!counter || counter.role !== "counter2") throw httpError(403, "The second count uses the second counter link.", "COUNTER");
+  const view = await counterBallotData(ctx, id);
+  if (!view.closed) throw httpError(403, "The sheet stays closed until the deadline.", "SEALED");
   const received = view.lines.filter((line) => line.received).length;
   if (!countReady(view.ballot, ctx.now, received)) {
     throw httpError(403, "The second count waits until every seat is in, or the relay window ends.", "WAIT");
   }
-  const counter = String(data.counter_label || "").trim();
-  if (!counter || counter.length > 80) throw httpError(400, "Enter your name for the record.", "COUNT");
+  const counterLabel = String(data.counter_label || "").trim();
+  if (!counterLabel || counterLabel.length > 80) throw httpError(400, "Enter your name for the record.", "COUNT");
   const raw = fromForm ? totalsFromForm(view.questions, data) : (data.totals || data);
   const checked = validateEnteredTotals(view.questions, raw);
   if (!checked.ok) throw httpError(400, checked.errors[0], "COUNT");
@@ -629,7 +651,7 @@ async function enterSecondCount(ctx, id, data, { fromForm = false } = {}) {
   const compared = compareCounts(auto, checked.totals);
   await ctx.store.insertSecondCount({
     ballot_pk: id,
-    counter_label: counter,
+    counter_label: counterLabel,
     totals: checked.totals,
     auto_totals: auto,
     matches: compared.match,
@@ -639,7 +661,7 @@ async function enterSecondCount(ctx, id, data, { fromForm = false } = {}) {
   });
   await ctx.store.audit({
     at: ctx.now.toISOString(),
-    actor_role: "operator",
+    actor_role: "counter2",
     ballot_pk: id,
     action: compared.match ? "second_count_matched" : "second_count_mismatch",
   });
@@ -675,7 +697,7 @@ async function saveReading(ctx, id, data) {
   await ctx.store.saveReading(submissionId, pairs);
   await ctx.store.audit({
     at: ctx.now.toISOString(),
-    actor_role: "operator",
+    actor_role: "counter1",
     ballot_pk: id,
     seat_no: sub.seat_no,
     action: "reading_recorded",
@@ -690,7 +712,7 @@ async function confirmFiling(ctx, id, data) {
   const sub = subs.find((row) => Number(row.id) === submissionId);
   if (!sub) throw httpError(400, "That filing is not on this ballot.", "CONFIRM");
   await ctx.store.setConfirm(submissionId, "confirmed");
-  await ctx.store.audit({
+  await operatorAudit(ctx, {
     at: ctx.now.toISOString(),
     actor_role: "operator",
     ballot_pk: id,
@@ -700,8 +722,162 @@ async function confirmFiling(ctx, id, data) {
   });
 }
 
+async function loadCounter(ctx, token) {
+  if (!/^[A-Za-z0-9_-]{40,80}$/.test(token)) throw httpError(404, "This counter link is not active.", "COUNTER");
+  const row = await ctx.store.tokenByHash(await sha256Hex(token), ctx.now.toISOString());
+  if (!row || (row.role !== "counter1" && row.role !== "counter2")) {
+    throw httpError(404, "This counter link is not active.", "COUNTER");
+  }
+  return { role: row.role, seat_no: Number(row.seat_no) };
+}
+
+async function counterBallotData(ctx, id) {
+  const ballot = await mustBallot(ctx, id);
+  const closed = isClosed(ballot, ctx.now);
+  const questions = await ctx.store.questions(ballot.id);
+  const roster = await ctx.store.rosterSeats(ballot.roster_version_id);
+  const built = await assembleLines(ctx, ballot, questions, roster, { reveal: closed ? "full" : false });
+  let seal = ballot.ballot_seal_hash;
+  if (closed && ctx.now.getTime() >= graceEndMs(ballot) && !seal) {
+    seal = await ballotSeal(built.lines.map((line) => line.counted_hash).filter(Boolean));
+    await ctx.store.setSeal(ballot.id, seal);
+  }
+  return {
+    ballot: { ...ballot, deadline_label: formatPair(ballot.deadline_at_utc), ballot_seal_hash: seal || null },
+    lines: built.lines,
+    questions,
+    roster,
+    closed,
+    subs: built.subs,
+    now: ctx.now,
+    reveal: closed ? "full" : false,
+  };
+}
+
+async function publishBallot(ctx, id) {
+  const ballot = await mustBallot(ctx, id);
+  if (ballot.published_at_utc) throw httpError(409, "This result is already published.", "PUBLISH");
+  const latest = await ctx.store.latestSecondCount(id);
+  const subs = await ctx.store.submissionsMeta(id);
+  const stale = Boolean(latest && subs.some((row) => row.relayed_at_utc > latest.entered_at_utc));
+  if (!latest || stale || !latest.matches) {
+    throw httpError(403, "Publish waits until the two counts match.", "PUBLISH");
+  }
+  await ctx.store.publish(id, ctx.now.toISOString());
+  await operatorAudit(ctx, { at: ctx.now.toISOString(), actor_role: "operator", ballot_pk: id, action: "published" });
+}
+
+async function counterRoute(ctx) {
+  const rest = ctx.path.slice("/ballot-box/c/".length);
+  const parts = rest.split("/").filter(Boolean);
+  const token = decodeURIComponent(parts[0] || "");
+  const counter = await loadCounter(ctx, token);
+  if (parts.length === 1 && ctx.request.method === "GET") {
+    return html(200, counterHome({ counter, token, ballots: await counterBallotList(ctx) }));
+  }
+  if (parts[1] === "b" && parts[2]) {
+    return counterBallotRoute(ctx, counter, token, Number(parts[2]), parts.slice(3));
+  }
+  throw httpError(404, "This page is not on the public site.", "NOT_FOUND");
+}
+
+async function counterApi(ctx) {
+  const rest = ctx.path.slice("/api/ballot-box/counter/".length);
+  const parts = rest.split("/").filter(Boolean);
+  const counter = await loadCounter(ctx, decodeURIComponent(parts[0] || ""));
+  if (parts[1] === "ballots" && parts[2] && !parts[3] && ctx.request.method === "GET") {
+    const view = await counterBallotData(ctx, Number(parts[2]));
+    if (!view.closed) {
+      return json(200, {
+        closed: false,
+        received: receivedLine(view.lines.filter((line) => line.received).length),
+        seats: view.lines.map((line) => visibleSeat(line, false)),
+      });
+    }
+    return json(200, jsonBallot(view));
+  }
+  if (parts[1] === "ballots" && parts[3] === "sheet" && ctx.request.method === "GET") {
+    const markdown = await sheetFor(ctx, Number(parts[2]), "counter");
+    return new Response(markdown, { status: 200, headers: { "content-type": "text/markdown; charset=utf-8", ...SECURITY } });
+  }
+  if (parts[1] === "ballots" && parts[3] === "second-count" && ctx.request.method === "POST") {
+    const body = await readBody(ctx.request);
+    const result = await enterSecondCount(ctx, counter, Number(parts[2]), body.data || {});
+    return json(200, result);
+  }
+  throw httpError(404, "This page is not on the public site.", "NOT_FOUND");
+}
+
+async function counterBallotList(ctx) {
+  const ballots = await ctx.store.listBallots();
+  const counts = new Map((await ctx.store.receivedCounts()).map((row) => [Number(row.ballot_pk), Number(row.n)]));
+  return ballots.filter((ballot) => !ballot.superseded_by_revision).map((ballot) => ({
+    id: ballot.id,
+    ballot_id: ballot.ballot_id,
+    revision: ballot.revision,
+    title: ballot.title,
+    deadline_label: formatPair(ballot.deadline_at_utc),
+    received: receivedLine(counts.get(Number(ballot.id)) || 0),
+    closed: isClosed(ballot, ctx.now),
+  }));
+}
+
+async function counterBallotRoute(ctx, counter, token, id, tailParts) {
+  const tail = tailParts.join("/");
+  if (tail === "" && ctx.request.method === "GET") {
+    const view = await counterBallotData(ctx, id);
+    if (!view.closed) {
+      return html(200, counterClosedWait({ ballot: view.ballot, token, received: receivedLine(view.lines.filter((line) => line.received).length) }));
+    }
+    if (counter.role === "counter2") return html(200, await secondView(ctx, counter, token, id));
+    const totals = tally(view.lines, view.questions);
+    return html(200, counterFirstPage({
+      ...view,
+      token,
+      totals,
+      bars: barsFor(view.questions, totals),
+      notice: relayNotice(view.lines),
+    }));
+  }
+  if (tail === "sheet.md" && ctx.request.method === "GET") {
+    const markdown = await sheetFor(ctx, id, "counter");
+    const ballot = await mustBallot(ctx, id);
+    return new Response(markdown, {
+      status: 200,
+      headers: {
+        "content-type": "text/markdown; charset=utf-8",
+        "content-disposition": `attachment; filename="${ballot.ballot_id}-${ballot.revision}-sheet.md"`,
+        ...SECURITY,
+      },
+    });
+  }
+  if (tail === "second" && ctx.request.method === "GET") {
+    return html(200, await secondView(ctx, counter, token, id));
+  }
+  if (tail === "second" && ctx.request.method === "POST") {
+    const body = await readBody(ctx.request);
+    try {
+      await enterSecondCount(ctx, counter, id, fieldsOf(body.data), { fromForm: true });
+      return redirect(`/ballot-box/c/${token}/b/${id}/second`);
+    } catch (err) {
+      const safe = asSafe(err);
+      if (safe.status >= 500 || safe.code === "SEALED") throw safe;
+      return html(safe.status, await secondView(ctx, counter, token, id, { error: safe.message }));
+    }
+  }
+  if (tail === "reading" && ctx.request.method === "POST") {
+    if (counter.role !== "counter1") throw httpError(403, "A reading is recorded on the first counter link.", "COUNTER");
+    const body = await readBody(ctx.request);
+    await saveReading(ctx, id, fieldsOf(body.data));
+    return redirect(`/ballot-box/c/${token}/b/${id}`);
+  }
+  throw httpError(404, "This page is not on the public site.", "NOT_FOUND");
+}
+
 async function assembleLines(ctx, ballot, questions, roster, { reveal }) {
-  if (reveal && !isClosed(ballot, ctx.now)) throw httpError(403, "Sealed until the deadline.", "SEALED");
+  const full = reveal === "full" || reveal === true;
+  const sheet = full || reveal === "sheet";
+  if (sheet && !isClosed(ballot, ctx.now)) throw httpError(403, "Sealed until the deadline.", "SEALED");
   const subs = await ctx.store.submissionsMeta(ballot.id);
   const bySeat = new Map();
   for (const sub of subs) {
@@ -717,12 +893,12 @@ async function assembleLines(ctx, ballot, questions, roster, { reveal }) {
   });
   const texts = new Map();
   const answerMap = new Map();
-  if (reveal) {
+  if (sheet) {
     const ids = [];
     for (const row of draft) {
       const vote = row.votePick.counted || row.votePick.current;
       if (vote) ids.push(vote.id);
-      if (row.work) ids.push(row.work.id);
+      if (full && row.work) ids.push(row.work.id);
     }
     for (const item of await ctx.store.ciphertexts(ids)) {
       texts.set(item.id, await decryptContent(ctx.env.BALLOT_SEAL_KEY, ballot.id, item.ciphertext));
@@ -737,7 +913,7 @@ async function assembleLines(ctx, ballot, questions, roster, { reveal }) {
     const shown = row.shown;
     const vote = row.votePick.counted || row.votePick.current;
     let choices = null;
-    if (reveal && vote) {
+    if (sheet && vote) {
       const recorded = answerMap.get(vote.id);
       if (recorded) {
         choices = {};
@@ -767,10 +943,10 @@ async function assembleLines(ctx, ballot, questions, roster, { reveal }) {
       counted: Boolean(row.votePick.counted),
       reason: row.votePick.reason,
       choices,
-      plain: reveal && vote ? texts.get(vote.id) || "" : null,
+      plain: full && vote ? texts.get(vote.id) || "" : null,
       work_receipt: row.work?.receipt_code || null,
       work_id: row.work?.id || null,
-      work_text: reveal && row.work ? texts.get(row.work.id) || "" : null,
+      work_text: full && row.work ? texts.get(row.work.id) || "" : null,
       submission_id: vote?.id || null,
       later_not_counted: Boolean(row.votePick.current && row.votePick.counted && row.votePick.current.id !== row.votePick.counted.id),
       filed_label: formatPair(shown?.member_filed_at_utc),
@@ -792,9 +968,11 @@ async function ballotSummaries(ctx) {
     title: ballot.title,
     deadline_label: formatPair(ballot.deadline_at_utc),
     received: receivedLine(counts.get(Number(ballot.id)) || 0),
-    stateLabel: ballot.superseded_by_revision
-      ? `Replaced by ${ballot.superseded_by_revision}`
-      : isClosed(ballot, ctx.now) ? "Closed" : "Open",
+    stateLabel: ballot.published_at_utc
+      ? "Published"
+      : ballot.superseded_by_revision
+        ? `Replaced by ${ballot.superseded_by_revision}`
+        : isClosed(ballot, ctx.now) ? "Closed" : "Open",
   }));
 }
 

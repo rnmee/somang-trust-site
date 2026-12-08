@@ -262,7 +262,15 @@ export function rosterPage({ roster, error = "", saved = false }) {
   return layout({ title: "Roster", operator: true, body });
 }
 
-export function ballotPage({ ballot, lines, questions, roster, reveal, error = "", notice = "" }) {
+function countNote(countState) {
+  if (countState === "match") return `<p class="ok">The two counts match. You can publish the result.</p>`;
+  if (countState === "mismatch") return `<p class="flag">The counts do not match yet.</p>`;
+  if (countState === "stale") return `<p class="flag">A filing arrived after the last second count.</p>`;
+  if (countState === "published") return `<p class="ok">This result is published.</p>`;
+  return "";
+}
+
+export function ballotPage({ ballot, lines, questions, roster, reveal, error = "", notice = "", canPublish = false, countState = "" }) {
   const headers = ["Seat", "Member", "State", "Filed", "Relayed", "Receipt"];
   if (reveal) headers.push(...questions.map((q) => `Q${q.q_no}`));
   const rows = lines.map((line) => {
@@ -287,15 +295,17 @@ export function ballotPage({ ballot, lines, questions, roster, reveal, error = "
     ${ballot.superseded_by_revision ? `<p class="flag">Replaced by ${esc(ballot.superseded_by_revision)}.</p>` : ""}
     ${notice ? `<p class="ok">${esc(notice)}</p>` : ""}
     ${error ? `<p class="flag">${esc(error)}</p>` : ""}
-    ${reveal ? `<p><a href="/ballot-box/op/b/${esc(ballot.id)}/sheet.md">Download the 20-line sheet</a> · <a href="/ballot-box/op/b/${esc(ballot.id)}/second">Second count</a></p>` : `<p>The words stay hidden until the deadline. The sheet shows received, the two times, and the receipt.</p>`}
+    ${reveal
+      ? `<p><a href="/ballot-box/op/b/${esc(ballot.id)}/sheet.md">Download the 20-line sheet</a></p>`
+      : `<p>The words stay with the counters until the result is published. This page shows who has filed, when, and the receipt.</p>`}
+    ${countNote(countState)}
+    ${canPublish ? `<form method="post" action="/ballot-box/op/b/${esc(ballot.id)}/publish"><button type="submit">Publish the result</button></form>` : ""}
     <div class="sheet"><table>
       <thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${rows}</tbody>
     </table></div>
     ${relayForm(ballot, roster)}
-    ${reveal ? sealedWords(lines) : ""}
-    ${reveal ? workNotes(lines) : ""}
-    ${reveal ? readingForm(ballot, lines, questions) : ""}
+    ${confirmForm(ballot, lines)}
     ${auditBlock(ballot.audit || [])}`;
   return layout({ title: ballot.ballot_id, operator: true, body });
 }
@@ -362,7 +372,19 @@ function workNotes(lines) {
     </section>`).join("")}`;
 }
 
-function readingForm(ballot, lines, questions) {
+function confirmForm(ballot, lines) {
+  const votes = lines.filter((line) => line.submission_id);
+  if (!votes.length) return "";
+  const seats = votes.map((line) => `<option value="${esc(line.submission_id)}">${esc(line.seat_no)} · ${esc(line.member_name)}</option>`).join("");
+  return `<h2>CONFIRM</h2>
+    <form method="post" action="/ballot-box/op/b/${esc(ballot.id)}/confirm">
+      <label for="confirm_id">Mark CONFIRM received</label>
+      <select id="confirm_id" name="submission_id">${seats}</select>
+      <button type="submit">CONFIRM is in</button>
+    </form>`;
+}
+
+function readingForm(ballot, lines, questions, action) {
   const votes = lines.filter((line) => line.submission_id);
   if (!votes.length) return "";
   const seats = votes.map((line) => `<option value="${esc(line.submission_id)}">${esc(line.seat_no)} · ${esc(line.member_name)}</option>`).join("");
@@ -379,17 +401,76 @@ function readingForm(ballot, lines, questions) {
   }).join("");
   return `<h2>Record a reading</h2>
     <p>Use this when a pasted reply is not already a clean vote line. This is open only after the deadline.</p>
-    <form method="post" action="/ballot-box/op/b/${esc(ballot.id)}/reading">
+    <form method="post" action="${esc(action)}">
       <label for="submission_id">Seat filing</label>
       <select id="submission_id" name="submission_id">${seats}</select>
       ${fields}
       <button type="submit">Save the reading</button>
-    </form>
-    <form method="post" action="/ballot-box/op/b/${esc(ballot.id)}/confirm">
-      <label for="confirm_id">Mark CONFIRM received</label>
-      <select id="confirm_id" name="submission_id">${seats}</select>
-      <button type="submit">CONFIRM is in</button>
     </form>`;
+}
+
+export function counterHome({ counter, token, ballots }) {
+  const who = counter.role === "counter1" ? "First count" : "Second count";
+  const rows = ballots.map((ballot) => `<tr>
+    <td>${ballot.closed ? `<a href="/ballot-box/c/${esc(token)}/b/${esc(ballot.id)}">${esc(ballot.ballot_id)} ${esc(ballot.revision)}</a>` : `${esc(ballot.ballot_id)} ${esc(ballot.revision)}`}</td>
+    <td>${esc(ballot.title)}</td>
+    <td>${esc(ballot.deadline_label)}</td>
+    <td>${esc(ballot.received)}</td>
+    <td>${ballot.closed ? "Open for counting" : "Opens at the deadline"}</td>
+  </tr>`).join("");
+  return layout({
+    title: who,
+    body: `<p class="kicker">${esc(who)}</p><h1>Ballots</h1><div class="sheet"><table>
+      <thead><tr><th>Ballot</th><th>Title</th><th>Deadline</th><th>Received</th><th>Count</th></tr></thead>
+      <tbody>${rows || `<tr><td colspan="5">No ballots yet.</td></tr>`}</tbody>
+    </table></div>`,
+  });
+}
+
+export function counterClosedWait({ ballot, token, received }) {
+  return layout({
+    title: ballot.ballot_id,
+    body: `<p class="kicker">${esc(ballot.ballot_id)} ${esc(ballot.revision)}</p>
+      <h1>${esc(ballot.title)}</h1>
+      <p class="received">${esc(received)}</p>
+      <p>Deadline ${esc(ballot.deadline_label)}</p>
+      <p>This count opens at the deadline.</p>
+      <p><a href="/ballot-box/c/${esc(token)}">All ballots</a></p>`,
+  });
+}
+
+export function counterFirstPage({ ballot, lines, questions, roster, token, totals, bars, notice }) {
+  const headers = ["Seat", "Member", "Filed", "Relayed", "Receipt", ...questions.map((q) => `Q${q.q_no}`)];
+  const rows = lines.map((line) => {
+    const cells = [line.seat_no, line.member_name, line.filed_label, line.relayed_label, line.receipt_code || "", ...questions.map((q) => choiceCell(line, q))];
+    return `<tr>${cells.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`;
+  }).join("");
+  const tally = questions.map((question) => {
+    const bucket = totals[String(question.q_no)] || {};
+    const bits = Object.entries(bucket).map(([key, n]) => `${labelField(key)} ${n}`).join(", ");
+    const bar = bars[String(question.q_no)];
+    const barText = bar ? ` The bar is ${bar.bar} of ${bar.of} on ${bar.options.join(" or ")}. Counted ${bar.n}. The bar is ${bar.pass ? "met" : "not met"}.` : "";
+    return `<p>Question ${esc(question.q_no)}: the box counted ${esc(bits)}.${esc(barText)}</p>`;
+  }).join("");
+  return layout({
+    title: `First count ${ballot.ballot_id}`,
+    body: `<p class="kicker">First count</p>
+      <h1>${esc(ballot.ballot_id)} ${esc(ballot.revision)}</h1>
+      <p>${esc(ballot.title)}</p>
+      <p>Deadline ${esc(ballot.deadline_label)}</p>
+      <p>First counter: ${esc(nameOf(roster, ballot.first_counter_seat))}.</p>
+      ${notice ? `<p>${esc(notice)}</p>` : ""}
+      <div id="box-totals">${tally}</div>
+      <p><a href="/ballot-box/c/${esc(token)}/b/${esc(ballot.id)}/sheet.md">Download the 20-line sheet</a></p>
+      <div class="sheet"><table>
+        <thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      ${sealedWords(lines)}
+      ${workNotes(lines)}
+      ${readingForm(ballot, lines, questions, `/ballot-box/c/${token}/b/${ballot.id}/reading`)}
+      <p><a href="/ballot-box/c/${esc(token)}">All ballots</a></p>`,
+  });
 }
 
 function auditBlock(events) {
@@ -398,26 +479,27 @@ function auditBlock(events) {
     <td>${esc(event.at_utc)}</td>
     <td>${esc(event.action)}</td>
     <td>${esc(event.actor_role)}</td>
+    <td>${esc(event.actor_email || "")}</td>
     <td>${esc(event.seat_no ?? "")}</td>
     <td>${esc(event.hash_ref || "")}</td>
   </tr>`).join("");
   return `<h2>Record of actions</h2>
     <div class="sheet"><table>
-      <thead><tr><th>Time (UTC)</th><th>Action</th><th>Role</th><th>Seat</th><th>Fingerprint</th></tr></thead>
+      <thead><tr><th>Time (UTC)</th><th>Action</th><th>Role</th><th>Email</th><th>Seat</th><th>Fingerprint</th></tr></thead>
       <tbody>${rows}</tbody>
     </table></div>`;
 }
 
-export function secondPage({ ballot, lines, questions, roster, ready, revealTotals = null, error = "", stale = false, fallbackDue = false }) {
+export function secondPage({ ballot, lines, questions, roster, ready, revealTotals = null, error = "", stale = false, fallbackDue = false, formAction, sheetHref }) {
   const headers = ["Seat", "Member", "Filed", "Relayed", "Receipt", ...questions.map((q) => `Q${q.q_no}`)];
   const rows = lines.map((line) => {
     const cells = [line.seat_no, line.member_name, line.filed_label, line.relayed_label, line.receipt_code || "", ...questions.map((q) => choiceCell(line, q))];
     return `<tr>${cells.map((cell) => `<td>${esc(cell)}</td>`).join("")}</tr>`;
   }).join("");
   const form = ready && !revealTotals
-    ? secondForm(ballot, questions)
+    ? secondForm(ballot, questions, formAction)
     : ready
-      ? `<p class="muted">A second count is already entered. Entering another one replaces it as the latest count.</p>${secondForm(ballot, questions)}`
+      ? `<p class="muted">A second count is already entered. Entering another one replaces it as the latest count.</p>${secondForm(ballot, questions, formAction)}`
       : `<p class="flag">The second count waits until the deadline has passed and either all 20 seats are in or the relay window has ended. That way an on-time filing is not left out.</p>`;
   const body = `
     <p class="kicker">Second count</p>
@@ -429,7 +511,7 @@ export function secondPage({ ballot, lines, questions, roster, ready, revealTota
     ${stale ? `<p class="flag">A filing arrived after the last second count. Enter the count again.</p>` : ""}
     ${error ? `<p class="flag">${esc(error)}</p>` : ""}
     ${revealTotals ? totalsBlock(revealTotals, questions) : `<p>Count from the twenty lines. The box will show its own totals only after you enter yours.</p>`}
-    <p><a href="/ballot-box/op/b/${esc(ballot.id)}/sheet.md">Download the 20-line sheet</a></p>
+    <p><a href="${esc(sheetHref)}">Download the 20-line sheet</a></p>
     <div class="sheet"><table>
       <thead><tr>${headers.map((h) => `<th>${esc(h)}</th>`).join("")}</tr></thead>
       <tbody>${rows}</tbody>
@@ -439,7 +521,7 @@ export function secondPage({ ballot, lines, questions, roster, ready, revealTota
   return layout({ title: "Second count", operator: true, body });
 }
 
-function secondForm(ballot, questions) {
+function secondForm(ballot, questions, action) {
   const blocks = questions.map((question) => {
     const fields = question.kind === "free_text"
       ? ["answered", "blank", "not_counted"]
@@ -449,7 +531,7 @@ function secondForm(ballot, questions) {
       <input id="t${esc(question.q_no)}_${esc(field)}" name="t${esc(question.q_no)}_${esc(field)}" type="number" min="0" max="20" required />`).join("");
     return `<fieldset><legend>Q${esc(question.q_no)}. ${esc(question.text_md)}</legend>${inputs}</fieldset>`;
   }).join("");
-  return `<form method="post" action="/ballot-box/op/b/${esc(ballot.id)}/second" autocomplete="off">
+  return `<form method="post" action="${esc(action)}" autocomplete="off">
     <label for="counter_label">Your name for the record</label>
     <input id="counter_label" name="counter_label" type="text" required />
     ${blocks}

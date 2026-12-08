@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import { SUBMISSION_COLUMNS } from "../../functions/_lib/ballot/store.mjs";
-import { call, seatToken, world } from "./harness.mjs";
+import { call, counterToken, seatToken, world } from "./harness.mjs";
 
 const CANARY = "CANARY-QUIET-FOX-7f3a9c";
 const WORK = "WORK-NOTE-SILVER-HERON";
@@ -59,6 +59,16 @@ test("direct submit seals the words and hides them until the deadline", async ()
   assert.equal(sheet.text.includes(CANARY), false);
   assert.equal(box.spy.cipherReads, 0);
 
+  const first = await counterToken(box.store, "counter1");
+  const second = await counterToken(box.store, "counter2");
+  const counterEarly = await call(box, `/ballot-box/c/${first}/b/1`);
+  assert.equal(counterEarly.text.includes(CANARY), false);
+  assert.match(counterEarly.text, /opens at the deadline/i);
+  const counterSheet = await call(box, `/ballot-box/c/${second}/b/1/sheet.md`);
+  assert.equal(counterSheet.status, 403);
+  assert.equal(counterSheet.text.includes(CANARY), false);
+  assert.equal(box.spy.cipherReads, 0);
+
   const api = await call(box, "/api/ballot-box/op/ballots/1");
   const body = JSON.parse(api.text);
   assert.equal(body.closed, false);
@@ -77,17 +87,32 @@ test("direct submit seals the words and hides them until the deadline", async ()
   assert.equal(box.spy.cipherReads, 0);
 
   box.setNow(new Date("2026-12-06T18:00:00.000Z"));
+  box.spy.cipherReads = 0;
   const opened = await call(box, "/api/ballot-box/op/ballots/1");
   const openedBody = JSON.parse(opened.text);
   assert.equal(openedBody.closed, true);
-  assert.equal(openedBody.seats[0].choices["2"], CANARY);
+  assert.equal(openedBody.published, false);
+  assert.equal("choices" in openedBody.seats[0], false);
+  assert.equal("content" in openedBody.seats[0], false);
+  assert.equal(JSON.stringify(openedBody).includes(CANARY), false);
+  const operatorPage = await call(box, "/ballot-box/op/b/1");
+  assert.equal(operatorPage.text.includes(CANARY), false);
+  assert.equal(operatorPage.text.includes(WORK), false);
+  assert.match(operatorPage.text, /operator@local/);
+  const sheetAfter = await call(box, "/ballot-box/op/b/1/sheet.md");
+  assert.equal(sheetAfter.status, 403);
+  assert.equal(box.spy.cipherReads, 0);
+
+  const counted = await call(box, `/api/ballot-box/counter/${first}/ballots/1`);
+  const countedBody = JSON.parse(counted.text);
+  assert.equal(countedBody.seats[0].choices["2"], CANARY);
   const own = await call(box, `/ballot-box/s/${token}`);
   assert.match(own.text, new RegExp(CANARY));
   assert.match(own.text, new RegExp(WORK));
-  const sheetAfter = await call(box, "/ballot-box/op/b/1/sheet.md");
-  assert.equal(sheetAfter.status, 200);
-  assert.match(sheetAfter.text, new RegExp(CANARY));
-  const dataRows = sheetAfter.text.split("\n").filter((line) => /^\| \d+ \|/.test(line));
+  const counterSheetAfter = await call(box, `/ballot-box/c/${first}/b/1/sheet.md`);
+  assert.equal(counterSheetAfter.status, 200);
+  assert.match(counterSheetAfter.text, new RegExp(CANARY));
+  const dataRows = counterSheetAfter.text.split("\n").filter((line) => /^\| \d+ \|/.test(line));
   assert.equal(dataRows.length, 20);
 });
 
@@ -112,8 +137,12 @@ test("relay keeps the member filing time apart from the relay time", async () =>
   const view = JSON.parse((await call(box, "/api/ballot-box/op/ballots/1")).text);
   const isha = view.seats.find((seat) => seat.seat_no === 7);
   assert.equal(isha.in_count, true);
-  assert.equal(isha.choices["1"], "B");
+  assert.equal("choices" in isha, false);
+  assert.equal(JSON.stringify(view).includes("carried over"), false);
   assert.equal(isha.relayed_after_deadline, true);
+  const counter = await counterToken(box.store, "counter1");
+  const counted = JSON.parse((await call(box, `/api/ballot-box/counter/${counter}/ballots/1`)).text);
+  assert.equal(counted.seats.find((seat) => seat.seat_no === 7).choices["1"], "B");
   const page = await call(box, "/ballot-box/op/b/1");
   assert.match(page.text, /filed on time and were relayed after the deadline/);
   assert.match(page.text, /not on the member/);

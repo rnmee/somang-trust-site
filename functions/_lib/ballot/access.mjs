@@ -21,11 +21,11 @@ function denied(status, error) {
 }
 
 export async function assertAccess(request, env, fetchImpl = fetch) {
+  const host = teamHost(env.ACCESS_TEAM_DOMAIN);
+  const aud = String(env.ACCESS_AUD || "").trim();
+  if (!host || !aud) return denied(503, "Sign-in is not configured.");
   const token = request.headers.get("Cf-Access-Jwt-Assertion");
   if (!token) return denied(401, "Sign-in required.");
-  const host = teamHost(env.ACCESS_TEAM_DOMAIN);
-  const aud = env.ACCESS_AUD;
-  if (!host || !aud) return denied(503, "Sign-in is not configured.");
 
   const parts = token.split(".");
   if (parts.length !== 3) return denied(401, "Sign-in required.");

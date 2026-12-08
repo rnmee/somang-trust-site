@@ -34,7 +34,9 @@ export function asD1(sqlite, spy = null) {
 export function world() {
   const sqlite = new DatabaseSync(":memory:");
   sqlite.exec("PRAGMA foreign_keys = ON");
-  sqlite.exec(readFileSync(new URL("../../migrations/0001_ballot_box.sql", import.meta.url), "utf8"));
+  for (const file of ["0001_ballot_box.sql", "0002_roster_counters_publish.sql"]) {
+    sqlite.exec(readFileSync(new URL(`../../migrations/${file}`, import.meta.url), "utf8"));
+  }
   const spy = { cipherReads: 0 };
   const db = asD1(sqlite, spy);
   let now = new Date("2026-12-05T18:00:00.000Z");
@@ -84,6 +86,13 @@ export async function call(box, path, options = {}) {
 
 export async function seatToken(store, seatNo) {
   const token = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
-  await store.insertToken(seatNo, await sha256Hex(token), "2026-12-05T18:00:00.000Z");
+  await store.insertToken(seatNo, await sha256Hex(token), "2026-12-05T18:00:00.000Z", "seat");
+  return token;
+}
+
+export async function counterToken(store, role) {
+  const token = Buffer.from(crypto.getRandomValues(new Uint8Array(32))).toString("base64url");
+  const seatNo = role === "counter2" ? 14 : 1;
+  await store.insertToken(seatNo, await sha256Hex(token), "2026-12-05T18:00:00.000Z", role);
   return token;
 }

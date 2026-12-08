@@ -29,22 +29,29 @@ if (parent === root || parent.startsWith(root + sep)) {
 
 const created = new Date().toISOString();
 const lines = [
-  "So Mang Corps ballot box seat links",
+  "So Mang Corps ballot box links",
   `Made ${created}`,
   "Keep this file private. The box stores only the hash.",
+  "Apply migration 0002 before loading the hashes.",
   "",
 ];
-const inserts = ["-- Hashes only. The seat links are not in this file."];
-for (let seat = 1; seat <= 20; seat++) {
+const inserts = ["-- Hashes only. The links are not in this file."];
+function addLink(label, urlPath, seatNo, role) {
   const token = randomBytes(32).toString("base64url");
-  const hash = await sha256Hex(token);
-  lines.push(`Seat ${seat}`);
-  lines.push(`${host}/ballot-box/s/${token}`);
-  lines.push("");
-  inserts.push(
-    `INSERT INTO seat_token (seat_no, token_hash, created_at_utc) VALUES (${seat}, '${hash}', '${created}');`,
-  );
+  return sha256Hex(token).then((hash) => {
+    lines.push(label);
+    lines.push(`${host}${urlPath}${token}`);
+    lines.push("");
+    inserts.push(
+      `INSERT INTO seat_token (seat_no, token_hash, role, created_at_utc) VALUES (${seatNo}, '${hash}', '${role}', '${created}');`,
+    );
+  });
 }
+for (let seat = 1; seat <= 20; seat++) {
+  await addLink(`Seat ${seat}`, "/ballot-box/s/", seat, "seat");
+}
+await addLink("First counter", "/ballot-box/c/", 1, "counter1");
+await addLink("Second counter", "/ballot-box/c/", 14, "counter2");
 
 writeFileSync(sheet, `${lines.join("\n")}\n`, { mode: 0o600, flag: "wx" });
 process.stdout.write(`${inserts.join("\n")}\n`);
