@@ -1,0 +1,14 @@
+# Ballot box on the existing Pages project.
+# Static doors stay in public/. Functions live in functions/.
+# Replace database_id after `wrangler d1 create somang-ballot-box`.
+# Do not put secrets in this file.
+
+name = "intellicair"
+compatibility_date = "2026-12-08"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "BALLOT_DB"
+database_name = "somang-ballot-box"
+database_id = "00000000-0000-4000-8000-000000000000"
+migrations_dir = "migrations"
