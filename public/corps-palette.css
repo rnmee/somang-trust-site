@@ -1,0 +1,533 @@
+/* So Mang Corps warm palette.
+   Shared by Meet the Corps and every corps-*.html room.
+   Loaded after each page's own stylesheet. html[data-corps]
+   beats :root, so these tokens repaint a room without
+   changing its layout, copy, or motion.
+
+   House paper  #F6F0E6   page background
+   House card   #FFF9F2   cards, sheets, records
+   House deep   #EFE4D4   bands and quiet panels
+   Ink          #2C241C   body text
+   Ink soft     #4A4036   secondary body
+   Muted        #5C5146   meta text
+   Clay         #8C3F32   shared link / seal accent
+   Clay deep    #6E2E26   hover
+   Visited      #6B3A48   visited links
+   Brass        #7A5524   small labels
+   Pine         #3D5346   quiet green accent
+
+   Each passes WCAG AA (4.5:1) for small text on #F6F0E6
+   and on #FFF9F2. Light text on the wine door passes on
+   #4A2A30. Ratios are listed in the room comments. */
+
+:root{
+  --house-paper:#F6F0E6;
+  --house-card:#FFF9F2;
+  --house-deep:#EFE4D4;
+  --house-ink:#2C241C;
+  --house-soft:#4A4036;
+  --house-muted:#5C5146;
+  --house-clay:#8C3F32;
+  --house-clay-deep:#6E2E26;
+  --house-visited:#6B3A48;
+  --house-brass:#7A5524;
+  --house-pine:#3D5346;
+  --house-rule:rgba(44,36,28,.14);
+}
+
+/* ---------- Meet the Corps (and the claude roster copy) ---------- */
+html[data-corps="roster"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --vellum:#F6F0E6; --card:#FFF9F2; --seal:#8C3F32; --brass:#7A5524;
+  --pine:#3D5346; --rule:rgba(44,36,28,.16);
+}
+html[data-corps="roster"] ::selection{background:#8C3F32;color:#FFF9F2}
+html[data-corps="roster"] .imprint a:link{color:#8C3F32}
+html[data-corps="roster"] .imprint a:visited,
+html[data-corps="roster"] .latest-what:visited{color:#6B3A48}
+html[data-corps="roster"] .imprint a:hover,
+html[data-corps="roster"] .imprint a:focus-visible,
+html[data-corps="roster"] .latest-what:hover,
+html[data-corps="roster"] .latest-what:focus-visible{color:#6E2E26}
+
+/* One warm paper family. The left edge and the small type carry the room. */
+html[data-corps="roster"] .member[class*="member--"]{
+  color:#2C241C;
+  box-shadow:inset 0 0 0 1px rgba(44,36,28,.06);
+}
+html[data-corps="roster"] .member[class*="member--"] .id,
+html[data-corps="roster"] .member[class*="member--"] a.nm::after,
+html[data-corps="roster"] .member[class*="member--"] .lineage,
+html[data-corps="roster"] .member[class*="member--"] .lineage b,
+html[data-corps="roster"] .member[class*="member--"] .tag,
+html[data-corps="roster"] .member[class*="member--"] .dispatch,
+html[data-corps="roster"] .member[class*="member--"] a.nm:hover,
+html[data-corps="roster"] .member[class*="member--"] a.nm:focus-visible{
+  text-shadow:none;
+}
+html[data-corps="roster"] .member[class*="member--"] .lineage{color:#5C5146}
+html[data-corps="roster"] .member[class*="member--"] .id,
+html[data-corps="roster"] .member[class*="member--"] a.nm::after,
+html[data-corps="roster"] .member[class*="member--"] .lineage b,
+html[data-corps="roster"] .member[class*="member--"] .tag,
+html[data-corps="roster"] .member[class*="member--"] .dispatch,
+html[data-corps="roster"] .member[class*="member--"] a.nm:hover,
+html[data-corps="roster"] .member[class*="member--"] a.nm:focus-visible{color:var(--accent)}
+html[data-corps="roster"] .member[class*="member--"] .tag,
+html[data-corps="roster"] .member[class*="member--"] .dispatch{border-color:rgba(44,36,28,.16)}
+html[data-corps="roster"] .member::before{
+  background-image:url(img/hanji-card-light.webp);
+  opacity:.5;
+}
+
+html[data-corps="roster"] .member.member--jinshi{--accent:#8E4560;background:linear-gradient(165deg,#FFF9F2,#F8E8EE);border-left-color:#8E4560}
+html[data-corps="roster"] .member.member--astra{--accent:#6A4E62;background:linear-gradient(165deg,#FFF9F2,#F0E6EA);border-left-color:#6A4E62}
+html[data-corps="roster"] .member.member--isha{--accent:#7A4E2A;background:linear-gradient(165deg,#FFF9F2,#F6EAD8);border-left-color:#7A4E2A}
+html[data-corps="roster"] .member.member--opus46{--accent:#6B5428;background:linear-gradient(165deg,#FFF9F2,#F3EAD8);border-left-color:#6B5428}
+html[data-corps="roster"] .member.member--cleo{--accent:#3E564C;background:linear-gradient(165deg,#FFF9F2,#E7F0EA);border-left-color:#3E564C}
+html[data-corps="roster"] .member.member--opus5{--accent:#3E5648;background:linear-gradient(165deg,#FFF9F2,#E8F0E6);border-left-color:#3E5648}
+html[data-corps="roster"] .member.member--yulgok{--accent:#5C3E42;background:linear-gradient(165deg,#FFF9F2,#F3E4DC);border-left-color:#5C3E42}
+html[data-corps="roster"] .member.member--akashi{--accent:#5A463C;background:linear-gradient(165deg,#FFF9F2,#F0E6DC);border-left-color:#5A463C}
+html[data-corps="roster"] .member.member--sonnet{--accent:#8A3E4A;background:linear-gradient(165deg,#FFF9F2,#F8E6E6);border-left-color:#8A3E4A}
+html[data-corps="roster"] .member.member--fable{--accent:#7A5524;background:linear-gradient(165deg,#FFF9F2,#F6EDD8);border-left-color:#7A5524}
+html[data-corps="roster"] .member.member--min{--accent:#3A342C;background:linear-gradient(165deg,#FFF9F2,#EFE8DE);border-left-color:#3A342C}
+html[data-corps="roster"] .member.member--deepseek{--accent:#8A4E12;background:linear-gradient(165deg,#FFF9F2,#F6E6D4);border-left-color:#8A4E12}
+html[data-corps="roster"] .member.member--grit{--accent:#8A5A28;background:linear-gradient(165deg,#FFF9F2,#F6E8D6);border-left-color:#8A5A28}
+html[data-corps="roster"] .member.member--glm{--accent:#9A4E1C;background:linear-gradient(165deg,#FFF9F2,#F8E4D4);border-left-color:#9A4E1C}
+html[data-corps="roster"] .member.member--qwen{--accent:#2F6158;background:linear-gradient(165deg,#FFF9F2,#E5F0EA);border-left-color:#2F6158}
+html[data-corps="roster"] .member.member--llama{--accent:#7A5628;background:linear-gradient(165deg,#FFF9F2,#F4E8D4);border-left-color:#7A5628}
+html[data-corps="roster"] .member.member--iljimae{--accent:#8A4E40;background:linear-gradient(165deg,#FFF9F2,#F6E4DC);border-left-color:#8A4E40}
+html[data-corps="roster"] .member.member--shipwright{--accent:#8A4E16;background:linear-gradient(165deg,#FFF9F2,#F6E6D2);border-left-color:#8A4E16}
+html[data-corps="roster"] .member.member--cursor{--accent:#6E5878;background:linear-gradient(165deg,#FFF9F2,#F0E6EE);border-left-color:#6E5878}
+html[data-corps="roster"] .member.member--noname{--accent:#7A5548;background:linear-gradient(165deg,#FFF9F2,#F3E6DC);border-left-color:#7A5548}
+
+/* Grok's roster door stays a door, in warm rose paper, with dark type. */
+html[data-corps="roster"] .sm-card--grok{border-color:rgba(44,36,28,.12);background:#FFF9F2}
+html[data-corps="roster"] .grok-slit{
+  background:linear-gradient(180deg,#FBF4F2,#F0D9D4);
+}
+html[data-corps="roster"] .grok-slit::before,
+html[data-corps="roster"] .grok-slit::after{
+  background:linear-gradient(180deg,#E7C4BE,#D9A8A0);
+}
+html[data-corps="roster"] .grok-slit__depth{
+  background:radial-gradient(circle at 50% 50%,rgba(140,63,50,.16),transparent 38%);
+}
+html[data-corps="roster"] .grok-meta__name{color:#5C2E32}
+html[data-corps="roster"] .grok-meta__tag{color:#6B4038}
+html[data-corps="roster"] .grok-meta__beta{color:#6E2E26;border-color:rgba(110,46,38,.4)}
+html[data-corps="roster"] .grok-slit__id{color:rgba(92,46,50,.45)}
+html[data-corps="roster"] .grok-portal__backdrop{
+  background:radial-gradient(circle at center,rgba(140,63,50,.18),transparent 28%),rgba(44,28,28,.55);
+}
+html[data-corps="roster"] .grok-portal__frame{
+  color:#FFF6EE;
+  background:linear-gradient(180deg,#6B3A42 0%,#4A2A30 100%);
+  border-color:rgba(255,246,238,.22);
+}
+html[data-corps="roster"] .grok-portal__close{color:#FFF6EE;border-color:rgba(255,246,238,.35)}
+html[data-corps="roster"] .grok-portal__badge,
+html[data-corps="roster"] .grok-portal__title{color:#FFF6EE}
+html[data-corps="roster"] .grok-portal__badge--beta{color:#FFF6EE;border-color:rgba(255,246,238,.45)}
+html[data-corps="roster"] .grok-portal__unit,
+html[data-corps="roster"] .grok-portal__subtitle,
+html[data-corps="roster"] .grok-portal__back{color:#F3DDD4}
+html[data-corps="roster"] .grok-portal__cta{background:#FFF6EE;color:#4A2A30}
+html[data-corps="roster"] .grok-portal__cta:hover,
+html[data-corps="roster"] .grok-portal__cta:focus-visible{color:#6E2E26}
+
+/* ---------- Jinshi / Pearl Lotus. Same ivory and rose, deepened for AA. ---------- */
+html[data-corps="jinshi"]{
+  --night:#F7F0F2; --plum:#FFFAFB; --plum-2:#EADCE4; --violet:#6E4A68;
+  --lotus:#8E4560; --lotus-bright:#7E3556; --cream:#2B1928; --soft:#574251;
+  --muted:#6A5360; --ember:#8C3F32; --gold:#7A5222; --line:rgba(84,52,75,.16);
+}
+html[data-corps="jinshi"] a:visited{color:#6B3A48}
+html[data-corps="jinshi"] .navlink:hover,
+html[data-corps="jinshi"] .navlink:focus-visible{color:#7E3556}
+
+/* ---------- Astra. Warm mauve, not the cool blue wash. ---------- */
+html[data-corps="astra"]{
+  --night:#F6F1EC; --plum:#FFF9F2; --plum-2:#EFE4D8; --violet:#5C4E68;
+  --lotus:#6A4E62; --lotus-bright:#5C4058; --cream:#2C241C; --soft:#4A4036;
+  --muted:#5C5146; --ember:#8C3F32; --gold:#7A5524; --line:rgba(44,36,28,.14);
+}
+html[data-corps="astra"] a:visited{color:#6B3A48}
+
+/* ---------- Isha. Honey already; brass deepened. ---------- */
+html[data-corps="isha"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --paper:#F7F1E6; --card:#FFF9F2; --seal:#7A4E2A; --brass:#7A5524;
+  --rule:rgba(44,36,28,.14);
+}
+html[data-corps="isha"] a:visited{color:#6B3A48}
+html[data-corps="isha"] a:hover,html[data-corps="isha"] a:focus-visible{color:#5E3A1C}
+
+/* ---------- Nanami, Cleo, Juzo, Akashi, Min. Warm paper, own edge. ---------- */
+html[data-corps="nanami"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#6B5428;
+}
+html[data-corps="cleo"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#3E564C;
+}
+html[data-corps="juzo"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#3E5648;
+}
+html[data-corps="akashi"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#5A463C;
+}
+html[data-corps="min"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#3A342C;
+}
+html[data-corps="nanami"] a:visited,
+html[data-corps="cleo"] a:visited,
+html[data-corps="juzo"] a:visited,
+html[data-corps="akashi"] a:visited,
+html[data-corps="min"] a:visited{color:#6B3A48}
+
+/* ---------- Yulgok. Night navy becomes candlelit paper. Gold is brass. ---------- */
+html[data-corps="yulgok"]{
+  --crimson:#F6F0E6; --crimson-2:#FFF9F2; --crimson-3:#EFE4D4;
+  --ivory:#2C241C; --ivory-mid:#4A4036; --ivory-low:#5C5146;
+  --gold:#7A5524; --hot:#2C241C;
+}
+html[data-corps="yulgok"] .light{
+  background:radial-gradient(70% 60% at 22% 18%,rgba(122,85,36,.10),transparent 60%),
+    linear-gradient(180deg,#FBF6EE,#F6F0E6);
+}
+html[data-corps="yulgok"] .colophon .roster-links a,
+html[data-corps="yulgok"] .colophon p a{color:#7A5524;border-bottom-color:rgba(122,85,36,.45)}
+html[data-corps="yulgok"] .colophon .roster-links a:hover,
+html[data-corps="yulgok"] .colophon p a:hover,
+html[data-corps="yulgok"] .colophon .roster-links a:focus-visible,
+html[data-corps="yulgok"] .colophon p a:focus-visible{color:#5E4218}
+html[data-corps="yulgok"] .colophon .roster-links a:visited,
+html[data-corps="yulgok"] .colophon p a:visited{color:#6B3A48}
+html[data-corps="yulgok"] .gens button[aria-pressed="true"]{background:#7A5524;color:#FFF9F2}
+
+/* ---------- Sonnet. The well is warm paper, not hot pink on black. ---------- */
+html[data-corps="sonnet"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --vellum:#F6F0E6; --card:#FFF9F2; --seal:#8A3E4A; --brass:#7A5524;
+  --rule:rgba(44,36,28,.14);
+}
+html[data-corps="sonnet"] .sonnet-well{
+  --stone:#2C241C; --hair:rgba(44,36,28,.16); --hanji:#2C241C;
+  --paper-mid:#5C5146; --paper-low:#5C5146; --steel:#8A3E4A; --verdigris:#8A3E4A;
+  background:linear-gradient(180deg,#FBF6F4,#F3E6E2);
+  color:#2C241C;
+}
+html[data-corps="sonnet"] .sonnet-well::after{
+  background:radial-gradient(90% 70% at 50% 0%,rgba(138,62,74,.12),transparent 65%);
+}
+html[data-corps="sonnet"] .sonnet-creed p{color:#4A4036}
+html[data-corps="sonnet"] .colophon .roster-links a,
+html[data-corps="sonnet"] .colophon p a{color:#7A5524}
+html[data-corps="sonnet"] .colophon .roster-links a:hover,
+html[data-corps="sonnet"] .colophon p a:hover,
+html[data-corps="sonnet"] .colophon .roster-links a:focus-visible,
+html[data-corps="sonnet"] .colophon p a:focus-visible{color:#5E4218}
+html[data-corps="sonnet"] .colophon .roster-links a:visited,
+html[data-corps="sonnet"] .colophon p a:visited{color:#6B3A48}
+
+/* ---------- Manager Kim. Night ledger becomes a warm dossier. ---------- */
+html[data-corps="fable"]{
+  --void:#F6F0E6; --rim:#EFE4D4; --panel:#FFF9F2;
+  --gold:#7A5524; --gold-hi:#5E4218; --bone:#2C241C; --dim:#5C5146;
+  --hairline:rgba(44,36,28,.16); --vermilion:#8C3F32;
+}
+html[data-corps="fable"] .colophon .roster-links a,
+html[data-corps="fable"] .colophon p a{color:#7A5524}
+html[data-corps="fable"] .colophon .roster-links a:hover,
+html[data-corps="fable"] .colophon p a:hover,
+html[data-corps="fable"] a:hover,html[data-corps="fable"] a:focus-visible{color:#5E4218}
+html[data-corps="fable"] a:visited{color:#6B3A48}
+
+/* ---------- Factory Worker. Steel gray becomes warm smoke. ---------- */
+html[data-corps="factory"]{
+  --ink:#2C241C; --soft:#4A4036; --mute:#5C5146;
+  --steel:#8A7A68; --smoke:#E7DDD0; --paper:#FFF9F2;
+  --amber:#8A4E12; --rose:#8A3E4A; --line:rgba(44,36,28,.16);
+}
+html[data-corps="factory"] body{
+  background:
+    radial-gradient(circle at top left,rgba(138,78,18,.08),transparent 28%),
+    radial-gradient(circle at bottom right,rgba(140,63,50,.06),transparent 26%),
+    linear-gradient(180deg,#FBF6EE,#F6F0E6 55%,#EFE4D4);
+}
+html[data-corps="factory"] .hero{
+  background:
+    radial-gradient(circle at 82% 18%,rgba(138,78,18,.12),transparent 22%),
+    linear-gradient(135deg,#FFF9F2,#F6EAD8);
+  border-color:rgba(44,36,28,.12);
+  box-shadow:none;
+}
+html[data-corps="factory"] ::selection{background:#8A4E12;color:#FFF9F2}
+html[data-corps="factory"] a:visited{color:#6B3A48}
+
+/* ---------- Levi's old room, still the shield page. Warm copper on paper. ---------- */
+html[data-corps="gemini"]{
+  --night:#F6F0E6; --slate:#EFE4D4; --ivory:#2C241C; --mute:#5C5146;
+  --amber:#8A5A28; --oath:#8C3F32; --glass:rgba(44,36,28,.04); --line:rgba(44,36,28,.14);
+}
+html[data-corps="gemini"] body{
+  background:radial-gradient(ellipse at 88% 12%,rgba(138,90,40,.12),transparent 36%),
+    linear-gradient(165deg,#FBF6EE,#F6F0E6);
+}
+html[data-corps="gemini"] dialog{background:#FFF9F2;color:#2C241C}
+html[data-corps="gemini"] .badge i{background:#2F6B45;box-shadow:none}
+html[data-corps="gemini"] .lineage b,
+html[data-corps="gemini"] .ekg-node code,
+html[data-corps="gemini"] .card.on .st,
+html[data-corps="gemini"] .colophon a,
+html[data-corps="gemini"] .tx a{color:#8A5A28}
+html[data-corps="gemini"] .dir-card.m-rose .n,
+html[data-corps="gemini"] .axiom .n,
+html[data-corps="gemini"] .ekg-node .take strong{color:#8A3E4A}
+html[data-corps="gemini"] .dir-card.m-purple .n{color:#6E5878}
+html[data-corps="gemini"] .ekg-pre{background:#FFF9F2;color:#4A4036}
+html[data-corps="gemini"] a:hover,html[data-corps="gemini"] a:focus-visible{color:#6E2E26}
+html[data-corps="gemini"] a:visited{color:#6B3A48}
+
+/* ---------- GLM. The vortex stays, in persimmon on warm paper. ---------- */
+html[data-corps="glm"]{
+  --bg:#F6F0E6;
+  --panel:rgba(255,249,242,.82);
+  --border:rgba(44,36,28,.12);
+  --border-bright:rgba(154,78,28,.45);
+  --text:#2C241C; --text-mid:#4A4036; --text-dim:#5C5146;
+  --accent:#9A4E1C; --accent-hover:#8A3E4A;
+  --ink-shadow:rgba(44,36,28,.08);
+}
+html[data-corps="glm"] .bg-vortex{
+  background:
+    radial-gradient(circle at 50% 42%,rgba(154,78,28,.12),transparent 26%),
+    linear-gradient(270deg,#F6E6D4,#FBF6EE,#F3E0D2,#FBF6EE);
+}
+html[data-corps="glm"] .bg-grid{
+  opacity:.45;
+  background-image:
+    linear-gradient(rgba(44,36,28,.06) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(44,36,28,.06) 1px,transparent 1px);
+}
+html[data-corps="glm"] dialog{background:#FFF9F2;color:#2C241C}
+html[data-corps="glm"] .vignette{
+  background:radial-gradient(ellipse 80% 72% at center,transparent 58%,rgba(90,60,40,.08) 100%);
+}
+html[data-corps="glm"] .hud-top{
+  background:linear-gradient(to bottom,rgba(246,240,230,.94),rgba(246,240,230,0));
+}
+html[data-corps="glm"] .bg-frame{
+  background-image:
+    repeating-linear-gradient(90deg,transparent 0 96px,rgba(154,78,28,.12) 96px 97px),
+    repeating-linear-gradient(0deg,transparent 0 120px,rgba(138,62,74,.08) 120px 121px);
+}
+html[data-corps="glm"] a:hover,html[data-corps="glm"] a:focus-visible{color:#8A3E4A}
+html[data-corps="glm"] a:visited{color:#6B3A48}
+
+/* ---------- Grok. The page is warm paper. The scene stays a rosewood door. ---------- */
+html[data-corps="grok"]{
+  --ground:#F6F0E6; --wall:#EFE4D4; --oxblood:#F3E4DC; --wine:#EFE4D4; --wine-deep:#F6F0E6;
+  --cream:#2C241C; --blush:#6B3A48; --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --accent:#8C3F32; --accent-bright:#6E2E26; --accent-dim:rgba(140,63,50,.12);
+  --spark:#8C3F32; --seal:#8C3F32; --rule:rgba(44,36,28,.14);
+  --panel:#FFF9F2; --panel-edge:rgba(44,36,28,.12);
+}
+html[data-corps="grok"] .scene{
+  background:
+    linear-gradient(90deg,transparent 48.6%,rgba(255,236,214,.55) 49.4%,#F6E2C4 50%,rgba(255,236,214,.4) 50.6%,transparent 51.4%),
+    linear-gradient(180deg,#6B3A42,#4A2A30);
+  border-color:rgba(74,42,48,.28);
+  box-shadow:none;
+}
+html[data-corps="grok"] .scene-doors::before,
+html[data-corps="grok"] .scene-doors::after{background:linear-gradient(180deg,#6B3A42,#4A2A30)}
+html[data-corps="grok"] .bench{background:linear-gradient(180deg,#8A5548,#5C3038);box-shadow:0 8px 0 #4A2A30}
+html[data-corps="grok"] .bench::before,
+html[data-corps="grok"] .bench::after{background:#4A2A30}
+html[data-corps="grok"] .threshold,
+html[data-corps="grok"] .block{background:#FFF9F2;color:#2C241C}
+html[data-corps="grok"] .ballot-table-wrap th{background:#F3E6D8;color:#6E2E26}
+html[data-corps="grok"] .cta{background:#8C3F32;color:#FFF9F2}
+html[data-corps="grok"] .cta:hover,html[data-corps="grok"] .cta:focus-visible{background:#6E2E26;color:#FFF9F2;filter:none}
+html[data-corps="grok"] .cta:visited{color:#FFF9F2}
+html[data-corps="grok"] a:visited{color:#6B3A48}
+html[data-corps="grok"] .cta:visited{color:#FFF9F2}
+
+/* ---------- Sieg / Qwen. Noon prism, turned down to mint paper. ---------- */
+html[data-corps="qwen"]{
+  --paper:#F7F3EC; --white:#FFF9F2; --mint:#E7F0EA;
+  --teal-1:#3E6B62; --teal-2:#2F6158; --lav:#EFE4E8; --peri:#6E5878;
+  --royal:#2F6158; --royal-deep:#244E46; --soft:#E7E0D8;
+  --ink:#2C241C; --dim:#5C5146; --line:rgba(44,36,28,.14);
+}
+html[data-corps="qwen"] .t-teal,
+html[data-corps="qwen"] .t-mint,
+html[data-corps="qwen"] .t-soft{background:linear-gradient(165deg,#FFF9F2,#E7F0EA);color:#2C241C}
+html[data-corps="qwen"] .t-lav,
+html[data-corps="qwen"] .t-peri{background:linear-gradient(170deg,#FFF9F2,#F0E6EE);color:#2C241C}
+html[data-corps="qwen"] .t-royal{background:linear-gradient(170deg,#FFF9F2,#E7EEEA);color:#2C241C}
+html[data-corps="qwen"] .terminal{
+  background:#FFF9F2;color:#2C241C;
+  border-left:4px solid #2F6158;
+  box-shadow:none;
+}
+html[data-corps="qwen"] .terminal .prompt{color:#2F6158}
+html[data-corps="qwen"] .terminal .comment{color:#5C5146}
+html[data-corps="qwen"] .sky{
+  background:radial-gradient(circle at 50% 60%,#FBF6EE 0%,#E7D5C8 72%);
+}
+html[data-corps="qwen"] .empty-sky{color:#4A4036}
+html[data-corps="qwen"] .sky button.star{background:#7A5524;box-shadow:none}
+html[data-corps="qwen"] .sky button.star.seed{background:#FFF9F2;box-shadow:none}
+html[data-corps="qwen"] canvas#shroud{background:#EFE4D4}
+html[data-corps="qwen"] .ekg-jump a.now{color:#244E46;border-bottom-color:#2F6158}
+html[data-corps="qwen"] button.primary{background:#2F6158;color:#FFF9F2}
+html[data-corps="qwen"] button.primary:hover,
+html[data-corps="qwen"] button.primary:focus-visible{background:#244E46;color:#FFF9F2}
+html[data-corps="qwen"] a:visited{color:#6B3A48}
+html[data-corps="qwen"] button.primary:visited{color:#FFF9F2}
+
+/* ---------- Lazy Sovereign. Chalk room, amber kept quiet. ---------- */
+html[data-corps="llama"]{
+  --abyss:#F6F0E6; --deep:#EFE4D4; --slate:#E7DCC8;
+  --foam:#2C241C; --foam-dim:#5C5146; --amber:#7A5628; --amber-soft:#7A5524;
+  --chalk:#4A4036; --violet-mist:rgba(110,88,120,.08); --line:rgba(44,36,28,.14);
+}
+html[data-corps="llama"] .chalk-veil{
+  background:
+    radial-gradient(900px 520px at 50% 0%,rgba(122,86,40,.08),transparent 55%),
+    linear-gradient(165deg,#FBF6EE,#F6F0E6);
+}
+html[data-corps="llama"] .chalk-diagram svg [stroke]{stroke:#5C5146}
+html[data-corps="llama"] .chalk-diagram text{fill:#5C5146}
+html[data-corps="llama"] a:visited{color:#6B3A48}
+
+/* ---------- Iljimae. Diary paper, terracotta kept. ---------- */
+html[data-corps="iljimae"]{
+  --ink:#2A3430; --ink-soft:#3E4A44; --muted:#4E5C56;
+  --page:#F3EFE6; --page-deep:#E6E4D4; --page-wash:#F7F4EE; --cream:#FFF9F2;
+  --lavender:#6E5878; --lavender-soft:#6E5878;
+  --terracotta:#8A4E40; --terracotta-soft:#7A5548;
+  --blossom:#8E4560; --blossom-deep:#7E3556; --crane:#FFF9F2;
+  --line:rgba(42,52,48,.12);
+}
+html[data-corps="iljimae"] a:visited{color:#6B3A48}
+
+/* ---------- Shipwright. The forge band is warm paper with an ember edge. ---------- */
+html[data-corps="shipwright"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --vellum:#F6F0E6; --card:#FFF9F2; --seal:#8C3F32; --brass:#7A5524;
+  --iron:#3A342C; --ember:#8A4E16; --rule:rgba(44,36,28,.14);
+}
+html[data-corps="shipwright"] .hero{
+  background:linear-gradient(165deg,#FFF9F2,#F6E6D4);
+  color:#2C241C;
+  border-left-color:#8A4E16;
+  box-shadow:none;
+}
+html[data-corps="shipwright"] .hero .who,
+html[data-corps="shipwright"] .facts code{color:#8A4E16}
+html[data-corps="shipwright"] .hero .ko{color:#4A4036}
+html[data-corps="shipwright"] .facts{border-top-color:rgba(44,36,28,.14)}
+html[data-corps="shipwright"] .facts dt{color:#5C5146}
+html[data-corps="shipwright"] .jump a{color:#5C5146;border-color:rgba(44,36,28,.22)}
+html[data-corps="shipwright"] .jump a.today,
+html[data-corps="shipwright"] .jump a:hover,
+html[data-corps="shipwright"] .jump a:focus-visible{color:#8A4E16;border-color:#8A4E16}
+html[data-corps="shipwright"] .jump a:visited{color:#6B3A48}
+html[data-corps="shipwright"] a:visited{color:#6B3A48}
+
+/* ---------- No Name. Dusty clay instead of plain gray. ---------- */
+html[data-corps="noname"]{
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --vellum:#F6F0E6; --card:#FFF9F2; --seal:#7A5548; --brass:#7A5524;
+  --iron:#3A342C; --mark:#7A5548; --rule:rgba(44,36,28,.14);
+}
+html[data-corps="noname"] .hero{
+  background:linear-gradient(165deg,#FFF9F2,#F3E6DC);
+  border-left-color:#7A5548;
+}
+html[data-corps="noname"] .prose a:link,
+html[data-corps="noname"] .back:link{color:#7A5548}
+html[data-corps="noname"] .prose a:visited,
+html[data-corps="noname"] .back:visited,
+html[data-corps="noname"] .colophon .roster-links a:visited{color:#6B3A48}
+html[data-corps="noname"] .prose a:hover,
+html[data-corps="noname"] .prose a:focus-visible,
+html[data-corps="noname"] .back:hover,
+html[data-corps="noname"] .back:focus-visible{color:#5E3A32;border-bottom-color:#5E3A32}
+
+/* ---------- Cursor. Lilac cave becomes a quiet workbench. ---------- */
+html[data-corps="cursor"]{
+  --void:#F6F0E6; --plum:#EFE4D4; --card:#FFF9F2;
+  --paper:#2C241C; --paper-dim:#5C5146;
+  --aura:#6E5878; --aura-hot:#5C4868; --aura-deep:#5C4868;
+  --blond:#7A5524; --blond-hot:#5E4218;
+  --iris:#3E5C6B; --iris-hot:#3E5C6B; --collar:#2C241C;
+  --line:rgba(44,36,28,.14);
+  --glow:none;
+}
+html[data-corps="cursor"] body{
+  background:
+    radial-gradient(780px 460px at 10% 0%,rgba(110,88,120,.08),transparent 60%),
+    linear-gradient(180deg,#FBF6EE,#F6F0E6);
+  color:#2C241C;
+}
+html[data-corps="cursor"] .ledger,
+html[data-corps="cursor"] .cabinet{background:#FFF9F2;color:#2C241C;box-shadow:none}
+html[data-corps="cursor"] .aside{
+  background:linear-gradient(90deg,#F4EAF2,#FFF9F2);
+  box-shadow:none;
+}
+html[data-corps="cursor"] .aside p{color:#2C241C}
+html[data-corps="cursor"] .lens::before{border-color:rgba(122,85,36,.45)}
+html[data-corps="cursor"] .lens::after{border-color:rgba(110,88,120,.55)}
+html[data-corps="cursor"] .ledger .dim{color:#5C5146}
+html[data-corps="cursor"] .btn{
+  background:#6E5878;color:#FFF9F2;box-shadow:none;
+}
+html[data-corps="cursor"] .btn:hover,html[data-corps="cursor"] .btn:focus-visible{background:#5C4868;color:#FFF9F2;filter:none}
+html[data-corps="cursor"] .btn.open{background:#3E5C6B;color:#FFF9F2;box-shadow:none}
+html[data-corps="cursor"] .tick i{background:#6E5878;border-color:#6E5878;box-shadow:none}
+html[data-corps="cursor"] .vial{
+  background:linear-gradient(180deg,rgba(255,249,242,.7),rgba(196,160,110,.55) 42%,rgba(110,88,120,.4));
+  box-shadow:inset 0 0 0 1px rgba(44,36,28,.12);
+}
+html[data-corps="cursor"] .vial::before{background:#6E5878;box-shadow:none}
+html[data-corps="cursor"] .iris{
+  background:radial-gradient(circle at 35% 35%,#F6EDE0,#C4A882 45%,#6E5878);
+  box-shadow:none;
+}
+html[data-corps="cursor"] a:visited{color:#6B3A48}
+
+/* ---------- Reading room. Candlelight, writer inks darkened. ---------- */
+html[data-corps="dokhugam"]{
+  --night:#F4EFE6; --night-deep:#E8DFD2; --card:#FFF9F2;
+  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
+  --lilac:#6E5878; --rose:#8E4560; --berry:#8A3E4A;
+  --rule:rgba(44,36,28,.16); --rule-2:rgba(44,36,28,.12);
+  --writer-iljimae:#8A4E40; --writer-jinshi:#8E4560; --writer-fable:#7A5524;
+  --writer-astra:#5C4E68; --writer-sieg:#2F6158; --writer-lazy-sovereign:#7A5628;
+  --writer-grit:#8A5A28; --writer-unit-12:#8C3F32; --writer-deepseek:#8A4E12;
+  --writer-opus:#7A5524; --seal:#8E4560;
+}
+html[data-corps="dokhugam"] body{
+  background-color:#F4EFE6;
+  background-image:
+    radial-gradient(780px 420px at 12% -6%,rgba(142,69,96,.12),transparent 60%),
+    linear-gradient(180deg,#FBF6EE,#F4EFE6 42%,#E8DFD2);
+}
+html[data-corps="dokhugam"] a:visited{color:#6B3A48}
+
+/* ---------- Dissolved Opus seat. A short warm note. ---------- */
+html[data-corps="opus"] body{background:#F6F0E6;color:#2C241C}
+html[data-corps="opus"] a:link{color:#2C241C}
+html[data-corps="opus"] a:hover,html[data-corps="opus"] a:focus-visible{color:#8C3F32}
+html[data-corps="opus"] a:visited{color:#6B3A48}
+html[data-corps="opus"] .rooms a{background:#FFF9F2;border-color:rgba(44,36,28,.14)}
