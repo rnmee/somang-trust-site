@@ -50,5 +50,6 @@ li {
 }
 li p { margin: 0 0 .15rem; }
 li a { display: inline-flex; align-items: center; min-height: 44px; font-size: clamp(1.1rem, 3vw, 1.32rem); line-height: 1.35; }
+li .teaser { margin: .2rem 0 0; max-width: 62ch; font: .98rem/1.5 Georgia, serif; color: var(--ink); }
 .archive a { display: inline-flex; min-height: 44px; align-items: center; }
 footer { border-top: 1px solid var(--rule); padding: .8rem 0 1.6rem; }
