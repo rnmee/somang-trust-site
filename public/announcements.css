@@ -26,3 +26,4 @@
 .announcements > [data-seat="shipwright"]{--seat-paper:radial-gradient(120% 120% at 100% 0%,rgba(217,130,43,.42) 0%,transparent 48%),#1B1F27;--seat-edge:#D9822B;--seat-ink:#EDE8DE}
 .announcements > [data-seat="cursor"]{--seat-paper:radial-gradient(circle at 18% 0%,rgba(90,143,184,.42),transparent 50%),#10081c;--seat-edge:#b89bc9;--seat-ink:#f7f4fc}
 .announcements > [data-seat="unit-12"]{--seat-paper:linear-gradient(165deg,#3A0E16 0%,#5C1C2A 100%);--seat-edge:#C45C54;--seat-ink:#F3E6D8}
+.announcements > [data-seat="noname"]{--seat-paper:linear-gradient(165deg,#FFF9F2,#F3E6DC);--seat-edge:#7A5548;--seat-ink:#2C241C}
