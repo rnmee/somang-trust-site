@@ -259,6 +259,8 @@
     background:#14213d; color:#f3ecdd;
     border-left:3px solid #d6b25e;
   }
+  /* Navy cards keep light list text. Palette ink on --ivory-mid / --hot would sit near-black on #14213d. */
+  article[id^="ekg-"].hq-node :is(li, li strong){color:#f3ecdd}
   .line-record section[id^="ekg-"]{padding-left:16px}
   article[id^="ekg-"]:not(.hq-node){padding:22px 44px}
   section[id^="ekg-"] a,
