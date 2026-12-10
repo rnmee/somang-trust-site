@@ -367,7 +367,51 @@
   @media(max-width:700px){.archive-jump{grid-template-columns:1fr;}.yulgok-lead:first-of-type{font-size:17px;}}
   @media(max-width:860px){main.wrap #ekg-2026-11-20-trust-vote:not(.hq-node){width:auto;}}
 </style>
-<link rel="stylesheet" href="corps-palette.css" />
+<style id="yulgok-reading">
+  /* The masthead keeps its original navy, gold, and Bodoni display face. */
+  :root{
+    --ivory:#f3ecdf;
+    --ivory-mid:#e5dfd3;
+    --ivory-low:#bfc9db;
+    --hot:#f8f1e5;
+    --reading:system-ui,-apple-system,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+  }
+  .yulgok-lead,
+  .archive-jump,
+  main.wrap :is(.collab,.record,.ekg,.line-record,.creed,.first),
+  main.wrap article[id^="ekg-"]{font-family:var(--reading);}
+  .yulgok-lead,
+  .yulgok-lead:first-of-type,
+  main.wrap :is(.hq-node-body,.record-preamble p,.record > p,.node dd,.creed dd,.first p,.detail .ds),
+  main.wrap .collab > :is(p:not(.collab-note),ul,ol),
+  main.wrap article[id^="ekg-"]:not(.hq-node){font-size:1.125rem;line-height:1.7;}
+  main.wrap :is(.collab-head .dedication,.callout){font-family:var(--reading);font-size:1.125rem;line-height:1.7;}
+  main.wrap :is(.hq-node-meta,.record-meta,.hq-spec,.collab-note,.record-note,.pay-table,.ekg summary),
+  .archive-jump a{font-size:.9375rem;}
+  main.wrap :is(.collab,.record,.ekg,.line-record,.first) a:not(.ev),
+  main.wrap article[id^="ekg-"] a{ text-decoration:underline; text-underline-offset:.18em; }
+  .archive-jump a.today{color:var(--gold);}
+  .colophon{color:var(--ivory-low);border-top-color:rgba(243,236,221,.22);}
+  @media(max-width:420px){
+    h1#name{font-size:clamp(2.9rem,14vw,4rem);}
+    .archive-jump a{overflow-wrap:anywhere;}
+  }
+  @media print{
+    :root{
+      --crimson:#fff;--crimson-2:#fff;--crimson-3:#fff;
+      --ivory:#171717;--ivory-mid:#252525;--ivory-low:#424242;--hot:#171717;--gold:#383838;
+      --lr-rule:#bdbdbd;
+    }
+    body{overflow:visible;}
+    .light,.zone{display:none;}
+    h1#name{font-size:36pt;}
+    main.wrap :is(.line-record,.collab,.record,.ekg,.hq-node,.hq-node-head,.hq-spec,.node,.detail,[id^="ekg-"]){background:#fff;color:#171717;border-color:#bdbdbd;}
+    main.wrap :is(.collab,.record,.ekg,.line-record,.first,[id^="ekg-"]) :is(a,li,li strong){color:#171717;}
+    main.wrap :is(.hq-node-body,.record-preamble p,.record > p,.node dd,.creed dd,.first p),
+    main.wrap .collab > :is(p,ul,ol){font-size:11pt;}
+    main.wrap :is(h2,h3,h4){break-after:avoid;}
+  }
+</style>
 </head>
 <body>
 <div class="light" aria-hidden="true"></div>
