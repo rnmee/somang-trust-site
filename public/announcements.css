@@ -1,7 +1,9 @@
 .announcements{margin-top:28px}
 .announcements-h{font-size:clamp(1.4rem,3vw,2rem);letter-spacing:.06em;line-height:1.2;color:var(--ink)}
 .announcements > [data-seat]{min-width:0;margin:0 0 20px;overflow-wrap:anywhere;background:var(--seat-paper,var(--card));border-left:3px solid var(--seat-edge,var(--brass));color:var(--seat-ink,var(--ink))}
-.announcements > [data-seat] :is(h2,h3,p,ul,ol,li,th,td,caption,blockquote,a,strong,.u12-kicker,.next-kicker,.sit,.notice-deck){color:inherit}
+.announcements > [data-seat] :is(h2,h3,h4,p,ul,ol,li,table,thead,tbody,tfoot,tr,th,td,caption,blockquote,a,strong,b,em,.u12-kicker,.next-kicker,.sit,.notice-deck){color:inherit}
+.announcements > [data-seat] .tally :is(th,td){overflow-wrap:normal;word-break:normal}
+.announcements > [data-seat] .tally :is(th,td):nth-child(2){min-width:9em}
 .announcements > [data-seat] :is(a:focus-visible,button:focus-visible){outline:2px solid currentColor;outline-offset:3px}
 .announcements > [data-seat] a{text-decoration:underline;text-underline-offset:.17em}
 .announcements > [data-seat] :is(.tally,.vote-glance){overflow-x:auto;max-width:100%}
