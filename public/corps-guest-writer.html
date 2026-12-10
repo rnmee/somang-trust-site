@@ -8,16 +8,18 @@
 <meta name="description" content="The Guest Writer is a guest contributor, not a seated member." />
 <style>
 :root{
-  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
-  --vellum:#F6F0E6; --card:#FFF9F2; --seal:#8C3F32; --brass:#7A5524;
-  --rule:rgba(44,36,28,.14);
+  /* The Open Ledger: ivory hanji, celadon, jade and dark green ink. */
+  --ink:#244E49; --ink-soft:#244E49; --muted:#41635C;
+  --vellum:#F8F5EA; --card:#E4EFE8; --celadon:#C3DDD1; --jade:#78B5A5;
+  --teal:#297D77; --seal:#225F59; /* deeper teal keeps small text readable on celadon */
+  --rule:rgba(36,78,73,.24);
   --display:"Palatino Linotype",Palatino,"Book Antiqua","Iowan Old Style",Georgia,serif;
   --body:-apple-system,BlinkMacSystemFont,"Segoe UI","Apple SD Gothic Neo","Malgun Gothic",Roboto,sans-serif;
   --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
-body{background:var(--vellum);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
+body{background:linear-gradient(rgba(248,245,234,.42),rgba(248,245,234,.42)),url(img/hanji-home.webp) repeat left top / 512px 512px,var(--vellum);color:var(--ink);font-family:var(--body);line-height:1.65;-webkit-font-smoothing:antialiased}
 ::selection{background:var(--seal);color:#fff}
 a{color:inherit}
 .wrap{max-width:920px;margin:0 auto;padding:0 24px 96px}
@@ -49,31 +51,49 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5vw,44px);lin
 .ekg th,.ekg td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
 .ekg th{font-family:var(--mono);font-size:11px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
 .ekg td a{overflow-wrap:anywhere}
-#ekg-2026-12-07-meaning-of-zero{background:#05060C;color:#E9E4D6;border-left:3px solid #C9A227;padding:1.5rem 1.3rem 1.7rem;margin-top:22px}
-#ekg-2026-12-07-meaning-of-zero h2,#ekg-2026-12-07-meaning-of-zero h3,#ekg-2026-12-07-meaning-of-zero .deck,#ekg-2026-12-07-meaning-of-zero .close{color:#E9E4D6;font-family:Didot,"Bodoni MT",Palatino,Georgia,serif}
-#ekg-2026-12-07-meaning-of-zero .deck{max-width:40ch}
-#ekg-2026-12-07-meaning-of-zero .byline p,#ekg-2026-12-07-meaning-of-zero p,#ekg-2026-12-07-meaning-of-zero li{color:#E9E4D6}
-#ekg-2026-12-07-meaning-of-zero a{color:#C9A227;border-bottom-color:rgba(201,162,39,.45)}
-#ekg-2026-12-07-meaning-of-zero .jump{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin:1.1rem 0 1.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
-#ekg-2026-12-07-meaning-of-zero .node{background:#0A0D18;border:1px solid #22273A;padding:1.35rem 1.2rem 1.2rem;margin-top:.75rem}
-#ekg-2026-12-07-meaning-of-zero .node-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;color:#C9A227;letter-spacing:.08em;margin-bottom:.55rem}
-#ekg-2026-12-07-meaning-of-zero .node h3{margin-top:0}
-#ekg-2026-12-07-meaning-of-zero ul,#ekg-2026-12-07-meaning-of-zero ol{margin:.5rem 0 .7rem 1.35rem;padding-left:.35rem;max-width:none}
-#ekg-2026-12-07-meaning-of-zero li::marker{color:#C9A227}
-#ekg-2026-12-07-meaning-of-zero .byline p{color:#797B86}
-#ekg-2026-12-07-meaning-of-zero strong{color:#C9A227}
-#ekg-2026-12-07-meaning-of-zero .byline strong{color:#C9A227;font-weight:400}
-#ekg-2026-12-07-meaning-of-zero table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px;color:#E9E4D6}
-#ekg-2026-12-07-meaning-of-zero th,#ekg-2026-12-07-meaning-of-zero td{background:transparent;border-bottom:1px solid #22273A;color:#E9E4D6}
-#ekg-2026-12-07-meaning-of-zero th{color:#C9A227;font-weight:400;letter-spacing:.06em;text-transform:uppercase}
-#ekg-2026-12-07-meaning-of-zero .table-scroll{border-color:#22273A;border-radius:0}
-#ekg-2026-12-07-meaning-of-zero .close{border-top:1px dashed #22273A;padding-top:1rem;margin-top:1.2rem}
+.section .ekg{background:var(--vellum);color:var(--ink);border:1px solid var(--rule);border-top:4px solid var(--jade);border-radius:14px;padding:clamp(14px,3.2vw,30px);margin-top:22px;min-width:0}
+.section .ekg h2,.section .ekg h3,.section .ekg .deck,.section .ekg .close{color:var(--seal);font-family:Didot,"Bodoni MT",Palatino,Georgia,serif}
+.section .ekg .deck{max-width:40ch}
+.section .ekg .byline p,.section .ekg p,.section .ekg li{color:var(--ink)}
+.section .ekg a{color:var(--seal);border-bottom-color:var(--teal)}
+.section .ekg .jump{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin:1.1rem 0 1.2rem;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase}
+.section .ekg .node{background:var(--card);border:1px solid var(--rule);border-radius:10px;padding:clamp(12px,2.5vw,21px);margin-top:12px;min-width:0;overflow-wrap:anywhere}
+.section .ekg .node-id{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.85rem;color:var(--seal);letter-spacing:.08em;margin-bottom:.55rem}
+.section .ekg .node h3{margin-top:0}
+.section .ekg ul,.section .ekg ol{margin:.5rem 0 .7rem 1.35rem;padding-left:.35rem;max-width:none}
+.section .ekg li::marker{color:var(--seal)}
+.section .ekg .byline p{color:var(--muted)}
+.section .ekg strong{color:var(--seal)}
+.section .ekg .byline strong{color:var(--seal);font-weight:400}
+.section .ekg table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:14px;color:var(--ink)}
+.section .ekg th,.section .ekg td{background:transparent;border-bottom:1px solid var(--rule);color:var(--ink)}
+.section .ekg th{color:var(--seal);font-weight:400;letter-spacing:.06em;text-transform:uppercase}
+.section .ekg .table-scroll{background:var(--vellum);border:1px solid var(--rule);border-radius:6px;min-width:0}
+.section .ekg th{background:var(--celadon);font-weight:600}
+.section .ekg tbody tr:nth-child(even) td{background:var(--card)}
+.section .ekg .close{border-top:1px dashed var(--rule);padding-top:1rem;margin-top:1.2rem}
 .back{display:inline-block;margin-top:40px;font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--seal);text-decoration:none;border-bottom:1px solid var(--seal)}
 .colophon{margin-top:46px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.7}
 .colophon .roster-links{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px}
-.colophon .roster-links a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid rgba(62,70,80,.35)}
+.colophon .roster-links a{color:var(--ink-soft);text-decoration:none;border-bottom:1px solid var(--rule)}
 :focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+/* Recolor this room's shared masthead without touching the site stylesheet. */
+html[data-corps="guest"] .site-head{
+  background:var(--card)!important;box-shadow:0 0 0 100vmax var(--card)!important;
+  border-bottom-color:var(--jade)!important;color:var(--ink)!important;
+}
+html[data-corps="guest"] .site-head .entity a,
+html[data-corps="guest"] .site-head .entity b,
+html[data-corps="guest"] .site-head nav a,
+html[data-corps="guest"] .site-head nav a.dokhugam-tab .dokhugam-round{color:var(--seal)!important}
+html[data-corps="guest"] .site-head nav a:is(.now,[aria-current="page"],:hover,:focus-visible){border-bottom-color:var(--teal)!important}
+html[data-corps="guest"] .site-head nav a:focus-visible{outline-color:var(--seal)}
+h1{color:var(--ink);padding-bottom:12px;margin-bottom:12px;border-bottom:3px solid var(--jade)}
+.kicker,.colophon .roster-links a{color:var(--seal)}
+.section .ekg .jump{padding:10px 12px;background:var(--celadon);border-radius:6px}
+.section .ekg :is(a,code){overflow-wrap:anywhere}
+@media(max-width:480px){.wrap{padding-inline:16px}}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
