@@ -459,7 +459,10 @@ html[data-corps="roster"] .sm-card--grok{
 }
 html[data-corps="roster"] .grok-slit{background:linear-gradient(180deg,#F5DDE7,#E7BACB)}
 html[data-corps="roster"] .grok-slit::before,
-html[data-corps="roster"] .grok-slit::after{background:linear-gradient(180deg,#E7BACB,#CD88A4)}
+html[data-corps="roster"] .grok-slit::after{
+  background:url(img/hanji-card-light.webp) repeat 0 0 / 384px 384px,
+    linear-gradient(180deg,#E7BACB,#CD88A4);
+}
 html[data-corps="roster"] :is(.grok-meta__name,.grok-meta__tag,.grok-meta__beta){color:#612147}
 html[data-corps="roster"] .grok-portal__frame{background:linear-gradient(180deg,#663050,#46203B)}
 </style>
