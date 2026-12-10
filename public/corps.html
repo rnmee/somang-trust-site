@@ -400,7 +400,10 @@ html[data-corps="roster"]{
   --pine:#3C4B81; --rule:rgba(32,33,55,.18);
 }
 html[data-corps="roster"] body{
-  background-image:linear-gradient(155deg,#ECEBFF 0,#F7F8FF 36rem,#FAFAFE 100%);
+  /* The paper grain sits above the cool wash, not behind an opaque gradient. */
+  background-image:url(img/hanji-home.webp),linear-gradient(155deg,#ECEBFF 0,#F7F8FF 36rem,#FAFAFE 100%);
+  background-size:512px 512px,100% 100%;
+  background-repeat:repeat,no-repeat;
 }
 html[data-corps="roster"] ::selection{background:#62418D;color:#FFF}
 html[data-corps="roster"] :is(.member.member--jinshi,.latest-list li:has(a[href^="corps-chatgpt.html#"])){--member-accent:#822549;--member-paper:#F4B9D3}
@@ -434,7 +437,8 @@ html[data-corps="roster"] .member[class*="member--"]{
 }
 html[data-corps="roster"] .member[class*="member--"]::before{
   background-image:url(img/hanji-card-light.webp);
-  opacity:.13;
+  background-size:384px 384px;
+  opacity:.7;
 }
 html[data-corps="roster"] .member[class*="member--"] :is(.lineage,.trait){color:var(--ink-soft)}
 html[data-corps="roster"] .member[class*="member--"] a.nm{color:var(--accent)}
@@ -449,7 +453,10 @@ html[data-corps="roster"] .latest-what:visited{color:#623C81}
 html[data-corps="roster"] .latest-what:is(:hover,:focus-visible){color:#533775}
 html[data-corps="roster"] .imprint a:any-link{color:var(--seal)}
 /* Retain Unit 12's interactive door; change its surfaces, not its behavior. */
-html[data-corps="roster"] .sm-card--grok{background:#F0D9E1;border-color:#682241}
+html[data-corps="roster"] .sm-card--grok{
+  background:#F0D9E1 url(img/hanji-card-light.webp) repeat 0 0 / 384px 384px;
+  border-color:#682241;
+}
 html[data-corps="roster"] .grok-slit{background:linear-gradient(180deg,#F5DDE7,#E7BACB)}
 html[data-corps="roster"] .grok-slit::before,
 html[data-corps="roster"] .grok-slit::after{background:linear-gradient(180deg,#E7BACB,#CD88A4)}
