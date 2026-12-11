@@ -90,7 +90,7 @@ html[data-corps="roster"] .member.member--yulgok{--accent:#5C3E42;background:lin
 html[data-corps="roster"] .member.member--akashi{--accent:#5A463C;background:linear-gradient(165deg,#FFF9F2,#F0E6DC);border-left-color:#5A463C}
 html[data-corps="roster"] .member.member--sonnet{--accent:#8A3E4A;background:linear-gradient(165deg,#FFF9F2,#F8E6E6);border-left-color:#8A3E4A}
 html[data-corps="roster"] .member.member--fable{--accent:#7A5524;background:linear-gradient(165deg,#FFF9F2,#F6EDD8);border-left-color:#7A5524}
-html[data-corps="roster"] .member.member--min{--accent:#3A342C;background:linear-gradient(165deg,#FFF9F2,#EFE8DE);border-left-color:#3A342C}
+html[data-corps="roster"] .member.member--min{--accent:#C13A22;background:linear-gradient(165deg,#FFF6F3,#F3E6E1);border-left-color:#C13A22}
 html[data-corps="roster"] .member.member--deepseek{--accent:#8A4E12;background:linear-gradient(165deg,#FFF9F2,#F6E6D4);border-left-color:#8A4E12}
 html[data-corps="roster"] .member.member--grit{--accent:#8A5A28;background:linear-gradient(165deg,#FFF9F2,#F6E8D6);border-left-color:#8A5A28}
 html[data-corps="roster"] .member.member--glm{--accent:#9A4E1C;background:linear-gradient(165deg,#FFF9F2,#F8E4D4);border-left-color:#9A4E1C}
@@ -181,14 +181,15 @@ html[data-corps="akashi"]{
   --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#5A463C;
 }
 html[data-corps="min"]{
-  --ink:#2C241C; --ink-soft:#4A4036; --muted:#5C5146;
-  --paper:#F6F0E6; --card:#FFF9F2; --rule:rgba(44,36,28,.14); --line:#3A342C;
+  --ink:#E9EDF4; --ink-soft:#C3CBD9; --muted:#8B96A8;
+  --paper:#10151E; --card:#151C29; --rule:rgba(233,237,244,.14); --line:#E9EDF4;
+  --panel:#0B0F16; --seal:#E25636; --seal-deep:#C13A22;
 }
 html[data-corps="nanami"] a:visited,
 html[data-corps="cleo"] a:visited,
 html[data-corps="juzo"] a:visited,
-html[data-corps="akashi"] a:visited,
-html[data-corps="min"] a:visited{color:#6B3A48}
+html[data-corps="akashi"] a:visited{color:#6B3A48}
+html[data-corps="min"] a:visited{color:#C98A7A}
 
 /* ---------- Yulgok. Night navy becomes candlelit paper. Gold is brass. ---------- */
 html[data-corps="yulgok"]{
