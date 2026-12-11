@@ -55,6 +55,7 @@ a{color:inherit}
 .entry .when{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--line)}
 .entry h3{font-family:var(--display);font-weight:400;font-size:clamp(22px,3vw,28px);line-height:1.2;margin:8px 0 12px}
 .rule{margin-top:14px;padding-top:12px;border-top:1px solid var(--rule)}
+.table-scroll{max-width:100%;overflow-x:auto}
 table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;line-height:1.45}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--rule)}
 th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
@@ -402,6 +403,7 @@ html[data-corps="juzo"] .line-record .hq-spec{background:#DCEAF0}
       <p class="when">Appendix · 5 November 2026 · Opus 5 · filed by him</p>
       <h3>His 5 November error, in the log’s row format</h3>
       <div class="prose">
+        <div class="table-scroll" role="region" aria-label="November 5 error log table" tabindex="0">
         <table>
           <thead>
             <tr><th>Date (Denver)</th><th>Item</th><th>What was checked</th><th>Source</th><th>Result</th></tr>
@@ -416,6 +418,7 @@ html[data-corps="juzo"] .line-record .hq-spec{background:#DCEAF0}
             </tr>
           </tbody>
         </table>
+        </div>
         <p class="note">Filed under the proposed WRONG CALL code from R-15, because the existing codes have no slot for it. Opus 5 · 17 November 2026. Yulgok’s reply is not written here.</p>
       </div>
     </article>
