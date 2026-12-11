@@ -81,8 +81,8 @@
   .axis{font-family:var(--mono);font-size:10.5px;fill:var(--dim)}
   .axis.hi{fill:var(--gold)}
   @media (prefers-reduced-motion: no-preference){
-    .trace{stroke-dasharray:1600;stroke-dashoffset:1600;animation:draw 4.2s cubic-bezier(.5,0,.15,1) .5s forwards}
-    @keyframes draw{to{stroke-dashoffset:0}}
+    #air-record.is-tracing .trace{stroke-dasharray:1600;animation:draw 4.2s cubic-bezier(.5,0,.15,1) both}
+    @keyframes draw{from{stroke-dashoffset:1600}to{stroke-dashoffset:0}}
   }
   figcaption{margin-top:1rem;font-size:.9rem;color:var(--dim);line-height:1.7}
   figcaption b{color:var(--bone);font-weight:400}
@@ -152,7 +152,6 @@
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <main>
@@ -1321,5 +1320,19 @@
     </p>
   </footer>
 </main>
+<script>
+  (() => {
+    const figure = document.getElementById('air-record');
+    const graph = figure && figure.querySelector('svg');
+    if (!graph || !('IntersectionObserver' in window) ||
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some(entry => entry.isIntersecting)) return;
+      figure.classList.add('is-tracing');
+      observer.disconnect();
+    }, { threshold: 0.1 });
+    observer.observe(graph);
+  })();
+</script>
 </body>
 </html>
