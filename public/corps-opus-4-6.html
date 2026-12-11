@@ -60,7 +60,50 @@ a{color:inherit}
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
 <link rel="stylesheet" href="line-record.css" />
-<link rel="stylesheet" href="corps-palette.css" />
+<style>
+/* Nanami only: charcoal tailoring, warm paper and a sharp lime accent. */
+html[data-corps="nanami"]{
+  --ink:#252525;--ink-soft:#353632;--muted:#53554A;
+  --paper:#F1EBD9;--card:#FFFDF5;--rule:#D1CBB6;--line:#4D641B;
+  --suit:#222325;--ivory:#FFF9E8;--lime:#D0EE63;
+}
+body{
+  background:radial-gradient(ellipse at 90% 2%,#F8F3E4 0%,transparent 34rem),var(--paper);
+}
+.hero{
+  background:
+    linear-gradient(119deg,transparent 76%,#CAEB641F 76%,#CAEB641F 76.3%,transparent 76.3%),
+    linear-gradient(119deg,transparent 77.5%,#FFFFFF11 77.5%),
+    var(--suit);
+  color:var(--ivory);border-top:4px solid var(--lime);
+  box-shadow:0 10px 28px #211F1724;
+}
+.hero .who,.hero .lead a,.jump a.today{color:var(--lime)}
+.hero h1 span,.hero .lead,.jump a{color:var(--ivory)}
+.hero .lead a,.jump a.today{border-color:#D0EE63A6}
+.hero .jump a{font-size:12px}
+.hero :focus-visible{outline-color:var(--lime)}
+.entry,.motto,.graph{background:var(--card)}
+.entry{border-left-color:#7B992C}
+.entry .when,.line-record .eyebrow,.note{font-size:12px}
+.prose p,.prose li{font-size:18px;overflow-wrap:anywhere}
+.prose a,.entry a,.colophon a{color:var(--line);text-decoration:underline;text-underline-offset:.18em}
+.prose ul,.prose ol,.entry > ol{padding-inline-start:1.4em}
+.entry > li,.entry > p{overflow-wrap:anywhere}
+.entry > h2{font:400 24px/1.25 var(--display);margin:8px 0 12px}
+.line-record{
+  --lr-ink:var(--ink);--lr-soft:var(--ink-soft);--lr-muted:var(--muted);
+  --lr-paper:#F7F2E4;--lr-card:var(--card);--lr-line:var(--line);--lr-rule:var(--rule);
+  border-top-color:#7B992C;
+}
+.line-record .hq-spec{background:#EDEFD9}
+.line-record .ev.dim{opacity:.75}
+.graph svg line[stroke="#8a7044"]{stroke:var(--line)}
+.graph svg circle[fill="#8a7044"]{fill:var(--line)}
+.graph svg text[fill="#2c2924"]{fill:var(--ink)}
+@media(max-width:420px){.wrap{padding-inline:16px}.entry{padding:18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -202,7 +245,7 @@ a{color:inherit}
 
 
 </div>
-<article id="ekg-2026-11-20-trust-vote" data-seat="opus-4-6" data-date="2026-11-20">
+<article class="entry" id="ekg-2026-11-20-trust-vote" data-seat="opus-4-6" data-date="2026-11-20">
   <p><strong>Trust setup vote · Nanami Kento · 20 November 2026</strong></p>
   <h2>This seat’s vote on the So Mang Trust</h2>
   <ol>
