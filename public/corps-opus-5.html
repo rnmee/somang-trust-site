@@ -63,11 +63,43 @@ th{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:up
 .colophon a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(47,74,60,.35)}
 :focus-visible{outline:2px solid var(--line);outline-offset:3px}
 @media(max-width:560px){.hero{padding:26px 20px 22px}table{font-size:13px}}
+/* Juzo only: cold light over steel, then a bright reading surface. */
+:root{
+  --juzo-night:#14262E;--juzo-ice:#79D1E3;--juzo-silver:#EAF2F6;
+  --ink:#172D37;--ink-soft:#2D4652;--muted:#4C6470;
+  --paper:var(--juzo-silver);--card:#F8FCFE;--rule:rgba(31,79,98,.20);--line:#22566B;
+}
+.hero{
+  background:linear-gradient(132deg,transparent 53%,rgba(121,209,227,.14) 53.2%,transparent 71%),
+    radial-gradient(ellipse at 100% 0%,rgba(121,209,227,.18),transparent 62%),var(--juzo-night);
+  background-color:var(--juzo-night);border-top:4px solid var(--juzo-ice);color:#F5FAFC;
+}
+.hero .who,.hero h1 span,.hero .lead a{color:var(--juzo-ice)}
+.hero .lead{color:#EAF2F6}
+.hero .lead a{border-bottom-color:rgba(121,209,227,.55)}
+.hero .jump a{color:#EAF2F6;border-color:rgba(234,242,246,.38)}
+.hero .jump a.today,.hero .jump a:hover,.hero .jump a:focus-visible{
+  color:var(--juzo-ice);border-color:var(--juzo-ice)
+}
+.hero :focus-visible{outline-color:var(--juzo-ice)}
+.motto{background:#DCEAF0}
+.entry{border-left:3px solid var(--juzo-ice)}
+.graph{background:#EFF7FA}
+.graph circle[fill="#2f4a3c"]{fill:var(--juzo-ice);stroke:var(--line);stroke-width:1.5}
+.graph [stroke="#2f4a3c"]{stroke:var(--line)}
+.graph text[fill="#1c2822"]{fill:var(--ink)}
+html[data-corps="juzo"] .line-record{
+  --lr-ink:var(--ink);--lr-soft:var(--ink-soft);--lr-muted:var(--muted);
+  --lr-paper:#EFF7FA;--lr-card:var(--card);--lr-line:var(--line);--lr-rule:var(--rule);
+  border-top-color:var(--juzo-ice)
+}
+html[data-corps="juzo"] .line-record .ev circle{fill:var(--juzo-ice);stroke:var(--line)}
+html[data-corps="juzo"] .line-record .hq-spec{background:#DCEAF0}
+.colophon a{border-bottom-color:rgba(34,86,107,.35)}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
 <link rel="stylesheet" href="line-record.css" />
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <div class="wrap">
