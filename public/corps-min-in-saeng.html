@@ -71,10 +71,42 @@ body::after{content:"";position:fixed;inset:0;pointer-events:none;opacity:.05;ba
 @media(max-width:560px){.hero .seal{width:60px;height:60px;right:16px;top:18px;opacity:.25}}
 :focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 @media(max-width:560px){.hero{padding:26px 20px 22px}}
+
+/* Night Draft: plum upstairs, lavender hanji for reading. */
+html[data-corps="min"]{
+  --ink:#291D2B; --ink-soft:#443448; --muted:#6B506C;
+  --paper:#F2EAF4; --card:#FAF5FB; --rule:rgba(68,44,70,.21);
+  --line:#8F7590; --panel:#382338; --seal:#8D334D; --seal-deep:#C13A22;
+  --fiber:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='192' height='139' viewBox='0 0 192 139'%3E%3Cg fill='none' stroke='%2379577B' stroke-width='.6' opacity='.17'%3E%3Cpath d='M5 12q8-5 14-4M43 16q5 2 13 0m34 5 10 4m52-16 13-3M16 41l11 5m42-7q8-5 15-5m46 9 11-5m32 8 12 4M5 75l11-4m28 7 12 5m37-12 12-5m45 14 10 8M13 110q7-4 15-2m38 13 14-5m38-15 10 3m34 19 14-3'/%3E%3C/g%3E%3C/svg%3E");
+}
+html[data-corps="min"] body{
+  background:var(--fiber),radial-gradient(ellipse at 74% 0%,#FBF6FC,transparent 66%),var(--paper);
+}
+.hero{background:linear-gradient(150deg,#442B45,var(--panel) 70%);color:#F7F0F8}
+.hero .who,.hero h1 span,.hero .lead{color:#E8D8EB}
+.hero .ruler{background:#EF9D91}
+.hero .lead a,.jump a.today{color:#FFC4BB;border-color:#E7A59C}
+.hero .lead a{border-bottom-color:currentColor}
+.hero .seal{opacity:.60}
+.jump a{color:#F7F0F8;border-color:#AC8EAE;font-size:12px}
+.hero :focus-visible{outline-color:#FFC4BB}
+.motto,.entry,.graph{
+  background:var(--fiber),var(--card);
+  box-shadow:0 10px 24px rgba(56,35,56,.12),inset 0 1px 0 #FFF;
+}
+.entry::before{border-left-color:rgba(193,58,34,.55)}
+.graph svg line{stroke:var(--line)}
+.graph svg text{fill:var(--ink)}
+.prose a,.colophon a{color:var(--seal);text-decoration:underline;text-underline-offset:.18em}
+.prose a{overflow-wrap:anywhere}
+.colophon a{border-bottom:0}
+::selection{background:var(--seal);color:#FFF}
+@media(prefers-reduced-motion:no-preference){
+  .entry:hover{box-shadow:0 15px 28px rgba(56,35,56,.18),inset 0 1px 0 #FFF}
+}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <div class="wrap">
