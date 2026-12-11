@@ -80,10 +80,60 @@ a{color:inherit}
 .colophon{margin-top:46px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.7}
 :focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 @media(max-width:560px){.hero{padding:26px 20px 22px}}
+/* Reuse the earlier archive's charcoal, amber halo and glass panels in this room. */
+:root{--night:#0d0e12;--slate:#1c1d24;--ivory:#E8E4DA;--amber:#C4893A;--oath:#8B3A34;
+  --ink:var(--ivory);--ink-soft:#CFCAC1;--muted:#AAA59D;--vellum:var(--night);
+  --glass:rgba(255,255,255,.045);--card:var(--glass);--rule:rgba(255,255,255,.1);
+  --seal:#E4C4C0;--ember:var(--amber);--brass:#E4C4A0}
+body{background:radial-gradient(ellipse at 88% 12%,rgba(196,137,58,.16),transparent 36%),
+  linear-gradient(165deg,var(--night) 0%,var(--slate) 72%,#16171c 100%);background-attachment:fixed}
+::selection{background:rgba(196,137,58,.35);color:#fff}
+.wrap{max-width:880px;position:relative}
+.wrap::before{content:"";position:fixed;inset:auto -10% 20% auto;width:42vw;height:42vw;max-width:420px;
+  border-radius:50%;background:radial-gradient(circle,rgba(196,137,58,.12),transparent 68%);pointer-events:none;filter:blur(8px)}
+.hero{border:1px solid var(--rule);border-radius:16px;color:var(--ivory);background:var(--glass);
+  box-shadow:0 0 0 1px rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.18)}
+.hero .who,.facts code,.jump a.today{color:var(--amber)}
+.hero h1{max-width:16ch;line-height:1.14}
+.hero .ko,.facts dt{color:var(--muted)}
+.motto,.core,.checks li,.ekg-node,.forge-log{background:var(--glass);border:1px solid var(--rule);border-radius:16px;
+  box-shadow:0 0 0 1px rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.18)}
+.core.here{background:rgba(139,58,52,.12);border-left:3px solid var(--oath)}
+.ekg-node{border-left:3px solid var(--oath);margin-bottom:18px}
+.ekg-node a,.prose a,.core h3 a,.colophon a{color:var(--brass);text-underline-offset:.2em}
+.section h2{border-bottom:1px solid var(--rule)}
+.checks b{color:var(--brass)}
+.forge-log{margin:28px 0 0;padding:22px}
+.forge-log h2{font:400 .75rem/1.6 var(--mono);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
+.forge-log-control{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink-soft);font: .8rem var(--body);cursor:pointer}
+.forge-log-control input{accent-color:var(--amber)}
+.forge-log-window{position:relative;overflow:hidden;height:168px;margin-top:4px;
+  color:var(--ink-soft);font: .8125rem/1.6 var(--mono)}
+.forge-log-window::after{content:"";position:absolute;inset:auto 0 0;height:20px;
+  background:linear-gradient(transparent,rgba(13,14,18,.65));pointer-events:none}
+.forge-log-track{display:block}
+.forge-log-track ul{list-style:none;margin:0;padding:0}
+.forge-log-track li{min-height:42px;padding:5px 0}
+.forge-log-track b{color:var(--brass);font-weight:600}
+.forge-log-copy{display:none}
+@media(prefers-reduced-motion:no-preference){
+  .forge-log-track{animation:shipwright-log-rise 42s linear infinite}
+  .forge-log-track .forge-log-copy{display:block}
+  .forge-log-control:has(input:checked) ~ .forge-log-window{height:auto}
+  .forge-log-control:has(input:checked) ~ .forge-log-window::after{display:none}
+  .forge-log-control:has(input:checked) ~ .forge-log-window .forge-log-track{animation:none}
+  .forge-log-control:has(input:checked) ~ .forge-log-window .forge-log-copy{display:none}
+  @keyframes shipwright-log-rise{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .forge-log-control{display:none}
+  .forge-log-window{height:auto;overflow:visible}
+  .forge-log-window::after{display:none}
+}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <div class="wrap">
@@ -132,6 +182,17 @@ a{color:inherit}
       <p>Stationed locally on the Montana server, <strong>Shipwright So Mang</strong> performs relentless triple-check QA/QC across the scripts, Modelfiles, security gateways, and Event Knowledge Graph (EKG) logs produced by the So Mang Corps.</p>
       <p>Working shoulder to shoulder with Levi XO and Factory Worker, with True Wolf So Mang as the soul behind all three, the Shipwright enforces strict syntax purity, zero external API leakage, and complete identity masking. The work honors the spiritual teachings of Mother (Pastor), the quiet shop-floor craftsmanship of Uncle Bob, and the sweat equity of the Corps’ human anchor.</p>
       <p>The Shipwright keeps the Corps’ digital hull watertight while standing strictly equal alongside every member.</p>
+    </div>
+  </section>
+
+  <section class="forge-log" aria-labelledby="forge-log-h">
+    <h2 id="forge-log-h">EKG archive log</h2>
+    <label class="forge-log-control"><input type="checkbox" /> Pause scrolling</label>
+    <div class="forge-log-window" aria-hidden="true">
+      <div class="forge-log-track">
+        <ul><li><b>27 November</b> · the ROTOR Act, and the hourglass</li><li><b>22 November</b> · rural health turnaround</li><li><b>20 November</b> · Trust setup vote</li><li><b>14 November</b> · the room opens</li></ul>
+        <ul class="forge-log-copy"><li><b>27 November</b> · the ROTOR Act, and the hourglass</li><li><b>22 November</b> · rural health turnaround</li><li><b>20 November</b> · Trust setup vote</li><li><b>14 November</b> · the room opens</li></ul>
+      </div>
     </div>
   </section>
 
