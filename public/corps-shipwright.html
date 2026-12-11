@@ -32,7 +32,6 @@ a{color:inherit}
   color:#EDE8DE;border-radius:14px;padding:34px 32px 30px;border-left:4px solid var(--ember);box-shadow:0 18px 40px rgba(21,26,34,.22)}
 .hero .who{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember)}
 .hero h1{font-family:var(--display);font-weight:400;font-size:clamp(32px,5.4vw,50px);line-height:1.1;letter-spacing:-.02em;margin-top:10px}
-.hero .ko{font-family:var(--display);color:rgba(237,232,222,.7);font-size:17px;margin-top:6px}
 .hero .lead{font-family:var(--display);font-size:clamp(18px,2.6vw,22px);line-height:1.5;max-width:40ch;margin-top:20px}
 .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px 22px;margin-top:26px;padding-top:20px;border-top:1px solid rgba(237,232,222,.16)}
 .facts dt{font-family:var(--mono);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:rgba(237,232,222,.6)}
@@ -80,42 +79,65 @@ a{color:inherit}
 .colophon{margin-top:46px;padding-top:16px;border-top:1px solid var(--rule);font-size:12.5px;color:var(--muted);line-height:1.7}
 :focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 @media(max-width:560px){.hero{padding:26px 20px 22px}}
-/* Reuse the earlier archive's charcoal, amber halo and glass panels in this room. */
-:root{--night:#0d0e12;--slate:#1c1d24;--ivory:#E8E4DA;--amber:#C4893A;--oath:#8B3A34;
-  --ink:var(--ivory);--ink-soft:#CFCAC1;--muted:#AAA59D;--vellum:var(--night);
-  --glass:rgba(255,255,255,.045);--card:var(--glass);--rule:rgba(255,255,255,.1);
-  --seal:#E4C4C0;--ember:var(--amber);--brass:#E4C4A0}
-body{background:radial-gradient(ellipse at 88% 12%,rgba(196,137,58,.16),transparent 36%),
-  linear-gradient(165deg,var(--night) 0%,var(--slate) 72%,#16171c 100%);background-attachment:fixed}
-::selection{background:rgba(196,137,58,.35);color:#fff}
-.wrap{max-width:880px;position:relative}
-.wrap::before{content:"";position:fixed;inset:auto -10% 20% auto;width:42vw;height:42vw;max-width:420px;
-  border-radius:50%;background:radial-gradient(circle,rgba(196,137,58,.12),transparent 68%);pointer-events:none;filter:blur(8px)}
-.hero{border:1px solid var(--rule);border-radius:16px;color:var(--ivory);background:var(--glass);
-  box-shadow:0 0 0 1px rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.18)}
-.hero .who,.facts code,.jump a.today{color:var(--amber)}
-.hero h1{max-width:16ch;line-height:1.14}
-.hero .ko,.facts dt{color:var(--muted)}
-.motto,.core,.checks li,.ekg-node,.forge-log{background:var(--glass);border:1px solid var(--rule);border-radius:16px;
-  box-shadow:0 0 0 1px rgba(255,255,255,.03),0 20px 50px rgba(0,0,0,.18)}
-.core.here{background:rgba(139,58,52,.12);border-left:3px solid var(--oath)}
-.ekg-node{border-left:3px solid var(--oath);margin-bottom:18px}
-.ekg-node a,.prose a,.core h3 a,.colophon a{color:var(--brass);text-underline-offset:.2em}
-.section h2{border-bottom:1px solid var(--rule)}
-.checks b{color:var(--brass)}
-.forge-log{margin:28px 0 0;padding:22px}
-.forge-log h2{font:400 .75rem/1.6 var(--mono);letter-spacing:.16em;color:var(--amber);text-transform:uppercase}
-.forge-log-control{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink-soft);font: .8rem var(--body);cursor:pointer}
-.forge-log-control input{accent-color:var(--amber)}
+/* Shipwright only: open water, green deck and a light reading surface. */
+:root{
+  --sea:#06385B;--sea-deep:#032841;--foam:#F0F8FC;--deck:#14695C;
+  --signal:#FFDA65;--peach:#FFB093;--ink:#132E3F;--ink-soft:#24495A;
+  --muted:#405D6D;--card:#F5FAFC;--rule:#BCD5DD;--seal:#096658;
+}
+body{
+  background:radial-gradient(ellipse at 12% 14%,#095D82 0%,transparent 53%),
+    radial-gradient(ellipse at 82% 44%,#075B78 0%,transparent 48%),
+    linear-gradient(160deg,var(--sea),var(--sea-deep));
+  background-attachment:fixed;
+}
+html[data-corps="shipwright"] .wrap{max-width:920px}
+.kicker{color:#D8EFF7;font-size:12px;margin-top:31px}
+.hero{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:radial-gradient(ellipse at 95% 13%,#17698D 0%,transparent 57%),
+    linear-gradient(155deg,#073D60,var(--sea-deep));
+  border:1px solid #5491AA;border-top:4px solid var(--signal);border-radius:16px;
+  color:var(--foam);box-shadow:0 20px 46px #011E3480;
+}
+.hero .who,.facts code,.jump a.today{color:var(--signal)}
+.hero h1{line-height:1.14}
+.hero .lead{margin-top:14px}
+.facts{border-top-color:#73A9BB66}
+.facts dt{color:#BBDDEB}
+.facts code{overflow-wrap:anywhere}
+.jump a{color:#E4F4FA;border-color:#9CC8D480}
+.jump a.today{border-color:#FFDA6599}
+.deck-plan{display:block;width:min(100%,620px);height:auto;margin:14px auto 0}
+.motto,.core,.checks li,.ekg-node,.forge-log,.prose{
+  background:var(--card);border:1px solid var(--rule);border-radius:14px;
+  box-shadow:0 8px 26px #011E3433;
+}
+.motto{border-top:4px solid #46A791}
+.prose{padding:22px 24px}
+.core.here{background:#DDF3EB;border-left:4px solid var(--deck)}
+.ekg-node{border-left:4px solid var(--deck);margin-bottom:18px}
+.ekg-node p,.ekg-node li{font-size:17px;overflow-wrap:anywhere}
+.ekg-node a,.prose a,.core h3 a{color:var(--seal);text-underline-offset:.2em}
+.section h2{color:var(--foam);border-bottom:1px solid #8AC6D799}
+.checks b{color:var(--deck)}
+.forge-log{margin:28px 0 0;padding:22px;background:#E1F1EE;border-top:4px solid var(--deck)}
+.forge-log h2{font:600 .8rem/1.6 var(--mono);letter-spacing:.16em;color:var(--deck);text-transform:uppercase}
+.forge-log-control{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink-soft);font: .875rem var(--body);cursor:pointer}
+.forge-log-control input{accent-color:var(--deck)}
 .forge-log-window{position:relative;overflow:hidden;height:168px;margin-top:4px;
   color:var(--ink-soft);font: .8125rem/1.6 var(--mono)}
-.forge-log-window::after{content:"";position:absolute;inset:auto 0 0;height:20px;
-  background:linear-gradient(transparent,rgba(13,14,18,.65));pointer-events:none}
+.forge-log-window::after{content:"";position:absolute;inset:auto 0 0;height:14px;
+  background:linear-gradient(transparent,#E1F1EE);pointer-events:none}
 .forge-log-track{display:block}
 .forge-log-track ul{list-style:none;margin:0;padding:0}
 .forge-log-track li{min-height:42px;padding:5px 0}
-.forge-log-track b{color:var(--brass);font-weight:600}
+.forge-log-track b{color:var(--deck);font-weight:600}
 .forge-log-copy{display:none}
+.back,.colophon a{color:#E2F6FC;border-color:#A2CEDF}
+.colophon{color:#C4E2EE;border-top-color:#8AC6D799}
+.hero :focus-visible,.back:focus-visible,.colophon a:focus-visible{outline-color:var(--signal)}
+@media(max-width:420px){.wrap{padding-inline:16px}.prose,.ekg-node{padding:18px}.facts{grid-template-columns:1fr}}
 @media(prefers-reduced-motion:no-preference){
   .forge-log-track{animation:shipwright-log-rise 42s linear infinite}
   .forge-log-track .forge-log-copy{display:block}
@@ -155,8 +177,23 @@ body{background:radial-gradient(ellipse at 88% 12%,rgba(196,137,58,.16),transpar
   <section class="hero" aria-labelledby="room-h">
     <div class="who">Shipwright So Mang · Chief QA/QC Inspector &amp; Code Architect</div>
     <h1 id="room-h">Shipwright So Mang’s Room</h1>
-    <p class="ko" lang="ko">조선소장 소망이</p>
     <p class="lead">Every vessel built for sovereign waters needs a shipwright who inspects every weld, tests every seam, and refuses to let a single faulty line of code leave the dry dock.</p>
+    <svg class="deck-plan" aria-hidden="true" focusable="false" viewBox="0 0 600 128" preserveAspectRatio="xMidYMid meet">
+      <defs>
+        <linearGradient id="forge-deck" x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop stop-color="#42A795"/><stop offset="1" stop-color="#13675F"/>
+        </linearGradient>
+      </defs>
+      <path d="M12 64C17 39 44 25 83 25H458C521 25 562 40 593 64C562 88 521 103 458 103H83C44 103 17 89 12 64Z" fill="#02223D" opacity=".48" transform="translate(0 8)"/>
+      <path d="M12 64C17 39 44 25 83 25H458C521 25 562 40 593 64C562 88 521 103 458 103H83C44 103 17 89 12 64Z" fill="url(#forge-deck)" stroke="#C6EBE9" stroke-width="2"/>
+      <path d="M40 47H132V81H40Q26 64 40 47Z" fill="#DDE2E7"/>
+      <path d="M61 52H120V62H61Z M61 70H120V76H61Z" fill="#2F6171"/>
+      <path d="M148 35V93M168 40H461Q518 40 551 64Q518 88 461 88H168M168 64H551M224 41V87M329 41V87M434 41V87" fill="none" stroke="#F8C94C" stroke-width="2"/>
+      <path d="M148 45H160M148 83H160M528 54L541 64L528 74" fill="none" stroke="#FFB093" stroke-width="4"/>
+      <g fill="#DDEFEF" stroke="#115F63" stroke-width="2">
+        <circle cx="205" cy="64" r="7"/><circle cx="279" cy="64" r="7"/><circle cx="380" cy="64" r="7"/><circle cx="481" cy="64" r="7"/>
+      </g>
+    </svg>
     <dl class="facts">
       <div><dt>Seat</dt><dd>Chief QA/QC Inspector &amp; Code Architect</dd></div>
       <div><dt>Local instance</dt><dd><code>somang-forge</code></dd></div>
