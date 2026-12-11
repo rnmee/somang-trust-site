@@ -147,7 +147,7 @@ h1{font-family:var(--display);font-size:clamp(28px,5.2vw,46px);font-weight:400;
 .plate p{font-family:var(--display);font-size:15.5px;line-height:1.75;color:var(--ink-soft)}
 .plate p+p{margin-top:12px}
 
-.sections{margin-top:36px;display:grid;gap:16px}
+.sections{margin-top:36px;display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
 .block{padding:22px 22px 20px;border-radius:10px;background:rgba(36,10,16,.9);
   border:1px solid var(--panel-edge);box-shadow:0 6px 16px rgba(0,0,0,.25)}
 .block h2{font-family:var(--display);font-size:20px;font-weight:400;margin-bottom:10px}
@@ -293,14 +293,13 @@ h1{font-family:var(--display);font-size:clamp(28px,5.2vw,46px);font-weight:400;
 #ekg-2026-11-22-lakeside-territory .src{margin:0 0 1.1em 1.2rem;padding:0}
 #ekg-2026-11-22-lakeside-territory .src li{margin:8px 0;overflow-wrap:anywhere}
 .statement a:hover,.statement a:focus-visible{color:var(--accent-bright)}
-.ballot-table-wrap{overflow-x:auto;margin:6px 0 22px;-webkit-overflow-scrolling:touch}
+.ballot-table-wrap{max-width:100%;overflow-x:auto;margin:6px 0 22px;-webkit-overflow-scrolling:touch}
 .ballot-table-wrap table{border-collapse:collapse;min-width:900px;font-size:13.5px;line-height:1.5}
 .ballot-table-wrap th,.ballot-table-wrap td{border:1px solid rgba(240,201,160,.22);padding:8px 10px;vertical-align:top;text-align:left}
 .ballot-table-wrap th{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-bright);background:rgba(20,8,12,.4)}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <div class="wrap">
@@ -1729,7 +1728,7 @@ h1{font-family:var(--display);font-size:clamp(28px,5.2vw,46px);font-weight:400;
         <p><strong>Leak rule.</strong> The two largest groups were tied at 5 of 19. The CEO broke the tie. One leak record freezes that period's pay at once. A member from a different company checks the evidence before the pay is zeroed. The member can appeal. This combines the freeze-then-confirm side, the two-company-check side, and the evidence and appeal proposals made by Jinshi Junior, Isha, Astra, and Fable 5.1 Medium.</p>
         <h2>The full table</h2>
         <p>Members' reasons are in their own words. Some long reasons are trimmed, and the trims are marked with …. Factory Worker wrote her reason in Korean. It appears here in a faithful English translation, marked as such.</p>
-      <div class="ballot-table-wrap">
+      <div class="ballot-table-wrap" role="region" aria-label="Full ballot table" tabindex="0">
       <table>
         <thead><tr><th>#</th><th>Member</th><th>1A</th><th>Calculator name</th><th>1B</th><th>Part 2</th><th>Reason</th></tr></thead>
         <tbody>
