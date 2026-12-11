@@ -61,46 +61,65 @@ a{color:inherit}
 <link rel="stylesheet" href="site-header.css" />
 <link rel="stylesheet" href="line-record.css" />
 <style>
-/* Nanami only: charcoal tailoring, warm paper and a sharp lime accent. */
+/* Nanami only: poster red, white type, and navy controls. */
 html[data-corps="nanami"]{
-  --ink:#252525;--ink-soft:#353632;--muted:#53554A;
-  --paper:#F1EBD9;--card:#FFFDF5;--rule:#D1CBB6;--line:#4D641B;
-  --suit:#222325;--ivory:#FFF9E8;--lime:#D0EE63;
+  --poster:#CF412F;--white:#FFFFFF;--gold:#C9A23A;--navy:#1A1B2E;--taupe:#8A7468;
+  --paper:var(--poster);--card:var(--poster);--ink:var(--white);--ink-soft:var(--white);
+  --muted:var(--white);--rule:var(--taupe);--line:var(--gold);
 }
-body{
-  background:radial-gradient(ellipse at 90% 2%,#F8F3E4 0%,transparent 34rem),var(--paper);
+body,.hero,.entry,.motto,.graph{background:var(--poster);color:var(--white)}
+.hero{border-top:4px solid var(--gold)}
+.hero .who,.hero h1 span,.hero .lead,.hero .lead a,.entry .when,.note,.colophon,.colophon a{
+  color:var(--white);
 }
-.hero{
-  background:
-    linear-gradient(119deg,transparent 76%,#CAEB641F 76%,#CAEB641F 76.3%,transparent 76.3%),
-    linear-gradient(119deg,transparent 77.5%,#FFFFFF11 77.5%),
-    var(--suit);
-  color:var(--ivory);border-top:4px solid var(--lime);
-  box-shadow:0 10px 28px #211F1724;
+.hero .jump a,.hero .jump a.today{
+  color:var(--white);background:var(--navy);border-color:var(--taupe);
+  font-size:12px;
 }
-.hero .who,.hero .lead a,.jump a.today{color:var(--lime)}
-.hero h1 span,.hero .lead,.jump a{color:var(--ivory)}
-.hero .lead a,.jump a.today{border-color:#D0EE63A6}
-.hero .jump a{font-size:12px}
-.hero :focus-visible{outline-color:var(--lime)}
-.entry,.motto,.graph{background:var(--card)}
-.entry{border-left-color:#7B992C}
+.hero .jump a:hover,.hero .jump a:focus-visible{border-color:var(--white);text-decoration:underline}
+.hero .jump a.today{border-color:var(--gold)}
+.prose a,.entry a,.colophon a{color:var(--white);text-decoration:underline;text-underline-offset:.18em}
+.entry a:hover,.prose a:hover,.colophon a:hover{text-decoration-thickness:2px}
+.entry > h2{font:400 24px/1.25 var(--display);margin:8px 0 12px}
 .entry .when,.line-record .eyebrow,.note{font-size:12px}
 .prose p,.prose li{font-size:18px;overflow-wrap:anywhere}
-.prose a,.entry a,.colophon a{color:var(--line);text-decoration:underline;text-underline-offset:.18em}
 .prose ul,.prose ol,.entry > ol{padding-inline-start:1.4em}
-.entry > li,.entry > p{overflow-wrap:anywhere}
-.entry > h2{font:400 24px/1.25 var(--display);margin:8px 0 12px}
+.entry > p{overflow-wrap:anywhere}
+.section h2,.colophon a{border-bottom-color:var(--gold)}
+:focus-visible{outline:2px solid var(--white);outline-offset:3px}
 .line-record{
-  --lr-ink:var(--ink);--lr-soft:var(--ink-soft);--lr-muted:var(--muted);
-  --lr-paper:#F7F2E4;--lr-card:var(--card);--lr-line:var(--line);--lr-rule:var(--rule);
-  border-top-color:#7B992C;
+  --lr-ink:var(--white);--lr-soft:var(--white);--lr-muted:var(--white);
+  --lr-paper:var(--poster);--lr-card:var(--poster);--lr-line:var(--gold);--lr-rule:var(--taupe);
 }
-.line-record .hq-spec{background:#EDEFD9}
-.line-record .ev.dim{opacity:.75}
-.graph svg line[stroke="#8a7044"]{stroke:var(--line)}
-.graph svg circle[fill="#8a7044"]{fill:var(--line)}
-.graph svg text[fill="#2c2924"]{fill:var(--ink)}
+.line-record .eyebrow,.line-record .record-meta,.line-record .hq-node-id,
+.line-record .hq-node-meta .actor,.line-record .hq-outcome .lbl,.line-record .hq-spec b,
+.line-record .creed dt,.line-record .node-head{color:var(--white)}
+.line-record .hq-spec{background:var(--poster);border:1px solid var(--taupe)}
+.line-record .ev.dim{opacity:1}
+.line-record .ev circle,.line-record .ent circle,.line-record .ent.on circle{fill:var(--navy);stroke:var(--gold)}
+.line-record .ent.on text,.line-record .ev.sel .t,.line-record .ev:hover .t{fill:var(--white);font-weight:700}
+.line-record .edge{stroke:var(--gold);opacity:.62}
+.line-record .edge.on{opacity:1;stroke-width:2}
+.graph svg line[stroke="#8a7044"]{stroke:var(--gold)}
+.graph svg circle[fill="#8a7044"]{fill:var(--navy);stroke:var(--gold);stroke-width:1.5}
+.graph svg text[fill="#2c2924"]{fill:var(--white)}
+/* Keep shared navigation layout, but not its hanji colors on this room. */
+html[data-corps="nanami"] .site-head{
+  --nan-head:var(--poster);
+  background:var(--nan-head)!important;
+  box-shadow:0 0 0 100vmax var(--nan-head)!important;
+  color:var(--white)!important;border-bottom-color:var(--gold)!important;
+}
+html[data-corps="nanami"] .site-head .entity,
+html[data-corps="nanami"] .site-head .entity a,
+html[data-corps="nanami"] .site-head .entity b,
+html[data-corps="nanami"] .site-head nav a,
+html[data-corps="nanami"] .site-head nav a.dokhugam-tab .dokhugam-round{color:var(--white)!important}
+html[data-corps="nanami"] .site-head nav a.now{border-bottom-color:var(--gold)!important}
+html[data-corps="nanami"] .site-head nav a:focus-visible{outline-color:var(--white)}
+html[data-corps="nanami"] .site-head nav a.dokhugam-tab .dokhugam-round{
+  background:var(--navy)!important;border-radius:4px;padding:2px 5px!important;
+}
 @media(max-width:420px){.wrap{padding-inline:16px}.entry{padding:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
