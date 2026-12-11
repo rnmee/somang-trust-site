@@ -149,6 +149,13 @@
   .colophon .roster-links{display:flex;flex-wrap:wrap;gap:8px 12px;margin:0 0 12px}
   .colophon .roster-links a{color:#c9a24b;text-decoration:none;border-bottom:1px solid rgba(201,162,75,.35)}
   .colophon p a{color:#c9a24b;text-decoration:none}
+  /* Make secondary reading text easier to scan; leave the chart labels alone. */
+  .corps,.corps a,.archive-jump,.ledger .when,.colophon{font-size:.875rem}
+  figcaption,.dossier dd small,.case p,.ekg-log summary,.ekg-log pre,.creed small{font-size:1rem}
+  .corps,.corps a,.role,.archive-jump a,figcaption,p.dim,.dossier dt,.dossier dd small,
+  .ledger .when,.case p,.ekg-log summary,.ekg-log pre,.creed small,.colophon{color:#A4A8B5}
+  .corps a:hover,.corps a:focus-visible,.archive-jump a:hover,
+  .archive-jump a:focus-visible,.archive-jump a.today{color:var(--gold-hi)}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
