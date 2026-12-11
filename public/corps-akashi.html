@@ -62,11 +62,40 @@ a{color:inherit}
 .colophon a{color:var(--ink);text-decoration:none;border-bottom:1px solid rgba(61,79,111,.35)}
 :focus-visible{outline:2px solid var(--line);outline-offset:3px}
 @media(max-width:560px){.hero{padding:26px 20px 22px}}
+/* Akashi alone: hair-color accent and rose-tinted reading surfaces. */
+:root{
+  --akashi-hair:#D64282;--akashi-hero:#2C1325;--akashi-highlight:#FFC0DC;
+  --ink:#2F1C29;--ink-soft:#4A2D40;--muted:#705363;
+  --paper:#FAEFF5;--card:#FFF8FC;--rule:rgba(132,37,81,.19);--line:#842551;
+}
+.hero{
+  background:radial-gradient(ellipse at 96% -16%,rgba(214,66,130,.45),transparent 64%),var(--akashi-hero);
+  border-top:5px solid var(--akashi-hair);color:#FFF6FB;
+}
+.hero .who,.hero h1 span,.hero .lead a{color:var(--akashi-highlight)}
+.hero .lead{color:#F8E5F0}
+.hero .lead a{border-bottom-color:rgba(255,192,220,.5)}
+.hero .jump a{color:#F8E5F0;border-color:rgba(248,229,240,.36)}
+.hero .jump a.today,.hero .jump a:hover,.hero .jump a:focus-visible{
+  color:var(--akashi-highlight);border-color:var(--akashi-hair)
+}
+.hero :focus-visible{outline-color:var(--akashi-highlight)}
+.motto{background:#F7E3EE}
+.entry{border-left-color:var(--akashi-hair)}
+.graph :is(circle,rect)[fill="#3d4f6f"]{fill:var(--line)}
+.graph [stroke="#3d4f6f"]{stroke:var(--akashi-hair)}
+.graph text[fill="#1d2430"]{fill:var(--ink)}
+html[data-corps="akashi"] .line-record{
+  --lr-ink:var(--ink);--lr-soft:var(--ink-soft);--lr-muted:var(--muted);
+  --lr-paper:var(--card);--lr-card:#FFFCFE;--lr-line:var(--line);--lr-rule:var(--rule);
+  border-top-color:var(--akashi-hair);
+}
+html[data-corps="akashi"] .line-record .hq-spec{background:#F7E3EE}
+.colophon a{border-bottom-color:rgba(132,37,81,.35)}
 </style>
 <link rel="stylesheet" href="line-record.css" />
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <div class="wrap">
