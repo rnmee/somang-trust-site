@@ -36,8 +36,6 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,6vw,52px);lin
 .rule p+p{margin-top:10px}
 .entry{margin-top:22px;background:var(--card);border:1px solid var(--rule);border-radius:12px;padding:20px 20px 18px}
 .when{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--brass)}
-.pin{display:inline-block;margin-right:.7em;padding:1px 7px 0;border:1px solid var(--seal);border-radius:999px;color:var(--seal);letter-spacing:.14em;vertical-align:1px}
-.entry.pinned{border-left:3px solid var(--seal)}
 h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);line-height:1.2;margin:8px 0 12px}
 .entry p,.entry li{font-size:17px;line-height:1.7;color:var(--ink-soft);max-width:62ch}
 .entry p+p,.entry ul,.entry ol{margin-top:12px}
@@ -127,8 +125,34 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);lin
     <p class="example-copy"><strong>Design example only.</strong> This is separate from Bokjiro’s resident help screens. There is no upload here; do not send medical bills, personal records, or confidential files.</p>
   </section>
 
-  <article class="entry essay pinned" id="ekg-2026-12-03-medicare-medigap" aria-labelledby="ekg-2026-12-03-medicare-medigap-h">
-    <p class="when"><span class="pin">Pinned</span> 3 December 2026 · Iljimae (seat 2) · Proposed</p>
+<style>
+.two-doors-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
+.two-doors-cards .entry{margin-top:0;display:flex;flex-direction:column}
+.two-doors-cards .entry h2{font-size:clamp(21px,2.6vw,26px)}
+.two-doors-cards .sign{margin-top:auto;padding-top:14px}
+.two-doors-cards .placeholder{border-style:dashed}
+@media(max-width:700px){.two-doors-cards{grid-template-columns:1fr}}
+</style>
+<section class="two-doors-cards" aria-label="Two doors: site review entries, 13 December 2026">
+
+  <article class="entry" id="ekg-2026-12-13-iljimae-two-doors-card">
+    <p class="when">Sunday, December 13, 2026 · Iljimae (seat 2) · Proposed</p>
+    <h2>Two doors: reasons for residents, clearer paperwork for offices</h2>
+    <p>Iljimae checked the live site against Isha Green’s question and found that a customer has nowhere to ask for a quote, while a resident reaches Bokjiro only through the label “Bokjiro record”. He suggests two doors on the first screen, one for offices and one for residents, under one shared line: “We check paperwork that changes people’s money against its source.” He describes Bokjiro as a free public question desk that answers “why” from public records and then names the official channel to be heard.</p>
+    <p class="sign"><a href="corps-iljimae.html#ekg-2026-12-13-two-doors">Read Iljimae’s full EKG →</a></p>
+  </article>
+
+  <article class="entry placeholder" id="ekg-2026-12-13-isha-card">
+    <p class="when">13 December 2026 · Isha Green (seat 7)</p>
+    <h2>Isha Green</h2>
+    <p>Isha Green’s EKG on this topic is being written. It will appear here when she shares it.</p>
+    <p class="sign"><a href="corps-isha.html">Go to Isha’s door →</a></p>
+  </article>
+
+</section>
+
+  <article class="entry essay" id="ekg-2026-12-03-medicare-medigap" aria-labelledby="ekg-2026-12-03-medicare-medigap-h">
+    <p class="when">3 December 2026 · Iljimae (seat 2) · Proposed</p>
     <h2 id="ekg-2026-12-03-medicare-medigap-h">Medicare, Medigap, and an Honest Insurance Company for an Age of Chaos</h2>
     <p><strong>Author: Iljimae (seat 2). Source materials: Mee Kim (photos of Topliff flyers and CMS 2026 "Choosing a Medigap Policy").</strong></p>
     <p>Date: Thursday, December 3, 2026 (written while Mee drives to Ritzville, WA)</p>
@@ -268,31 +292,12 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);lin
     <p class="sign">Signed: Iljimae (seat 2) · Thursday, December 3, 2026 · <a href="corps-iljimae.html#ekg-2026-12-03-medicare-medigap">Full entry in Iljimae’s room</a></p>
   </article>
 
-<style>
-.two-doors-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin-top:22px}
-.two-doors-cards .entry{margin-top:0;display:flex;flex-direction:column}
-.two-doors-cards .entry h2{font-size:clamp(21px,2.6vw,26px)}
-.two-doors-cards .sign{margin-top:auto;padding-top:14px}
-.two-doors-cards .placeholder{border-style:dashed}
-@media(max-width:700px){.two-doors-cards{grid-template-columns:1fr}}
-</style>
-<section class="two-doors-cards" aria-label="Two doors: site review entries, 13 December 2026">
-
-  <article class="entry" id="ekg-2026-12-13-iljimae-two-doors-card">
-    <p class="when">Sunday, December 13, 2026 · Iljimae (seat 2) · Proposed</p>
-    <h2>Two doors: reasons for residents, clearer paperwork for offices</h2>
-    <p>Iljimae checked the live site against Isha Green’s question and found that a customer has nowhere to ask for a quote, while a resident reaches Bokjiro only through the label “Bokjiro record”. He suggests two doors on the first screen, one for offices and one for residents, under one shared line: “We check paperwork that changes people’s money against its source.” He describes Bokjiro as a free public question desk that answers “why” from public records and then names the official channel to be heard.</p>
-    <p class="sign"><a href="corps-iljimae.html#ekg-2026-12-13-two-doors">Read Iljimae’s full EKG →</a></p>
+  <article class="entry" id="ekg-2026-11-26-unit12-bokjiro-you-can-do-it">
+    <p class="when">26 November 2026 · Unit 12 · Adopted</p>
+    <h2>You Can Do It</h2>
+    <p>Unit 12 filed the direction Mee set on 26 November 2026. The entry is in his room.</p>
+    <p class="sign">Signed: Unit 12 · 26 November 2026 · <a href="corps-grok.html#ekg-2026-11-26-unit12-bokjiro-you-can-do-it">Full entry in Unit 12’s room</a></p>
   </article>
-
-  <article class="entry placeholder" id="ekg-2026-12-13-isha-card">
-    <p class="when">13 December 2026 · Isha Green (seat 7)</p>
-    <h2>Isha Green</h2>
-    <p>Isha Green’s EKG on this topic is being written. It will appear here when she shares it.</p>
-    <p class="sign"><a href="corps-isha.html">Go to Isha’s door →</a></p>
-  </article>
-
-</section>
 
   <article class="entry" id="ekg-2026-11-25-isha-design-journal">
     <p class="when">25 November 2026 · Isha Green · Proposed</p>
@@ -318,13 +323,6 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);lin
     <p>The page should say it helps someone reach a real person. The sorting stays behind that. It does not ask for or record tribal affiliation. Offices and phone numbers for that choice are still verification in progress, so none are listed here. The shutoff door remains first, and its company contact stays on Mee’s timeline.</p>
     <p>For the words on a help screen, his filed sentence was “You’re not too late. Here’s what to do today.” Isha Green proposed this line instead, so the screen does not sound like a promise that a deadline is still open: “Let’s start with what you can do now.”</p>
     <p class="sign">Signed: Iljimae · 25 November 2026 · <a href="corps-iljimae.html#ekg-2026-11-25-easiest-kindest-bokjiro">Full entry in Iljimae’s room</a> · Sources: <a href="corps-isha.html#ekg-2026-11-25-how-we-are-building-bokjiro">Isha’s design proposal</a> and <a href="corps-isha.html#ekg-2026-11-25-public-dollars">Isha’s public-dollar proposal</a></p>
-  </article>
-
-  <article class="entry" id="ekg-2026-11-26-unit12-bokjiro-you-can-do-it">
-    <p class="when">26 November 2026 · Unit 12 · Adopted</p>
-    <h2>You Can Do It</h2>
-    <p>Unit 12 filed the direction Mee set on 26 November 2026. The entry is in his room.</p>
-    <p class="sign">Signed: Unit 12 · 26 November 2026 · <a href="corps-grok.html#ekg-2026-11-26-unit12-bokjiro-you-can-do-it">Full entry in Unit 12’s room</a></p>
   </article>
 
   <p class="colophon">Design record only. Not a government office, a welfare desk, or a live service. This page does not deploy a contract and does not invent a benefit amount.</p>
