@@ -254,22 +254,41 @@ dialog{border:1px solid var(--line);border-radius:4px;padding:24px;max-width:36c
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
 <style>
-:root{
-  --night:#eef1f7;--plum:#f9fbff;--plum-2:#dfe5f0;--violet:#4c5a86;
-  --lotus:#6f86c7;--lotus-bright:#3f5aa6;--cream:#18203a;--soft:#3f4862;
-  --muted:#6c7590;--ember:#b4683a;--gold:#8a6d2f;--line:rgba(40,52,90,.16);
+/* Astra’s room: cool khaki, scarlet trim and polished silver. */
+html[data-corps="astra"]{
+  --night:#ECEFE8;--plum:#FCFDF9;--plum-2:#E2E6DD;
+  --violet:#40513D;--lotus:#A32636;--lotus-bright:#932736;
+  --cream:#202821;--soft:#344237;--muted:#4B5A4E;
+  --ember:#A82032;--gold:#405642;--line:rgba(37,53,40,.25);
+  --astra-khaki:#27352B;--astra-scarlet:#E83346;--astra-silver:#F0F3F2;
 }
-body::before{background:
-  radial-gradient(ellipse at 78% 5%,rgba(255,255,255,.95),transparent 38%),
-  radial-gradient(ellipse at 10% 38%,rgba(111,134,199,.18),transparent 31%),
-  radial-gradient(ellipse at 72% 82%,rgba(180,195,230,.24),transparent 28%),
-  linear-gradient(150deg,#fdfdff 0%,#eef2fa 44%,#e1e7f3 72%,#f7f8fc 100%)}
-::selection{background:#c6d2f0;color:#18203a}
-.hero::before{background:radial-gradient(circle,rgba(255,255,255,.96),rgba(170,188,235,.22) 42%,transparent 70%)}
-.astra-lead{max-width:62ch;margin:26px auto 0;color:var(--soft);font-size:1.02rem;line-height:1.75}
-.astra-lead a{color:var(--lotus-bright)}
+body::before{background:linear-gradient(140deg,#FCFDFB 0%,#E8EDE4 52%,#F3F5F0 100%)}
+::selection{background:#F1C5CC;color:#282B27}
+.hero{
+  background:linear-gradient(145deg,#18241D 0%,var(--astra-khaki) 54%,#344537 100%);
+  color:var(--astra-silver);border-block-start:4px solid var(--astra-scarlet);
+  border-block-end:2px solid #C9D2CF;border-radius:0 0 24px 24px;
+  overflow:hidden;isolation:isolate;padding-inline:clamp(16px,5vw,54px);
+}
+.hero::before{
+  background:radial-gradient(ellipse at 50% 42%,rgba(223,235,230,.13),rgba(223,235,230,.04) 42%,transparent 72%);
+  box-shadow:none;pointer-events:none;
+}
+.hero .sigil,.hero h1,.hero h1 span,.hero .astra-lead,.hero .scroll-note,.hero .oath{color:var(--astra-silver)}
+.hero h1{font-weight:600;text-shadow:0 1px #fff,0 3px #718179,0 12px 32px #112219}
+.hero h1 span{text-shadow:none;font-weight:400}
+.hero h1 span::before{content:"";display:block;width:3rem;height:3px;margin:0 auto 13px;background:var(--astra-scarlet)}
+.astra-lead{max-width:62ch;margin:26px auto 0;font-size:1.02rem;line-height:1.75}
+.hero .astra-lead a,.hero .scroll-note a{color:#FFF;text-decoration:underline;text-underline-offset:.22em;border:0}
+.hero a:focus-visible{outline:2px solid #FFF;outline-offset:4px}
+.archive-jump a{border-bottom-color:currentColor}
+.archive-jump a.today{
+  color:#7A1926;background:#F7E7E9;border:1px solid #B62B40;border-radius:4px;padding:3px 7px;
+  overflow-wrap:anywhere;max-width:100%;
+}
+.ekg-copy p,.ekg-copy li{font-size:1.125rem}
+@media(max-width:760px){.hero{border-radius:0 0 16px 16px}.hero h1 span{letter-spacing:.045em}.hero .scroll-note{width:calc(100% - 32px);text-align:center}}
 </style>
-<link rel="stylesheet" href="corps-palette.css" />
 </head>
 <body>
 <div class="wrap">
