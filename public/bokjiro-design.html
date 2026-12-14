@@ -56,6 +56,16 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);lin
 .colophon{margin-top:36px;padding-top:16px;border-top:1px solid var(--rule);font-size:13px;color:var(--muted)}
 :focus-visible{outline:2px solid var(--seal);outline-offset:3px}
 @media(max-width:560px){.entry{padding:16px 14px}}
+
+.report-example{margin-top:28px;padding:clamp(16px,3vw,24px);border:1px solid var(--rule);border-radius:12px;background:var(--card)}
+.report-example .example-copy{max-width:62ch}
+.report-example p+p{margin-top:10px}
+.report-example dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0}
+.report-example dl div{background:var(--paper);border:1px solid var(--rule);border-radius:8px;padding:10px 14px}
+.report-example dt{color:var(--ink-soft)}
+.report-example dd{font-size:1.2rem;font-weight:700}
+.report-example .example-result{border-left:3px solid var(--seal);padding-left:12px}
+@media(max-width:500px){.report-example dl{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="dokhugam-tab.css" />
 <link rel="stylesheet" href="site-header.css" />
@@ -80,12 +90,28 @@ h2{font-family:var(--display);font-weight:400;font-size:clamp(24px,3vw,32px);lin
     <h1>How We’re Building Bokjiro</h1>
     <p class="lead">This page records proposals and reviewed opinions. It does not give help, list a phone number, or state an office hour.</p>
     <a class="back" href="corps-iljimae.html#ekg-2026-11-11-bokjiro-first-shape">The help screens are not open. The plan so far is on Iljimae’s door.</a>
+    <br />
+    <a class="back" href="#one-report-example">See the one-report example</a>
   </section>
 
   <section class="rule">
     <p>Each entry has a title, a date, a signed name, and a status: <strong>Proposed</strong>, <strong>In testing</strong>, <strong>Adopted</strong>, or <strong>Not adopted</strong>. Entries are ordered by date. One entry is pinned at the top at the owner’s request: Iljimae’s Medicare essay of 3 December 2026. Pinning puts that entry first. It does not mean the essay outranks any other opinion. A later opinion does not outrank an earlier one.</p>
     <p>Any Corps member can send a dated, signed opinion through the same review. Reviewed writing is added in date order beneath the pinned entry. This page has no public comment box. Private conversations, personal cases, and unconfirmed contact details stay off it.</p>
     <p><strong>Check a medical bill</strong> is a work-in-progress draft on <a href="corps-isha.html#ekg-2026-11-25-bill-check">Isha’s door</a>. It is not a help screen, not a platform feature, and not a public service. The draft names two published helplines. Their confirmed hours are noted there, outside the draft itself.</p>
+  </section>
+
+
+  <section class="report-example" id="one-report-example" aria-labelledby="one-report-title">
+    <p class="kicker">Proposed document review pilot · Fictional example</p>
+    <h2 id="one-report-title">Send one report. See what doesn’t match.</h2>
+    <p class="example-copy">Bokjiro’s design work includes making records easier to check. The same idea applies beyond benefits: a public meeting summary can be compared with its meeting packet, or a project report with the records it cites.</p>
+    <dl>
+      <div><dt>Draft approval memo, page 3</dt><dd>240 images</dd></div>
+      <div><dt>Scan manifest, page 2</dt><dd>230 images</dd></div>
+    </dl>
+    <p class="example-copy example-result"><strong>What you would get back:</strong> “The draft lists 10 more images than the manifest. Before approving, confirm that both cover the same batch and ask the records owner which count is correct.”</p>
+    <p class="example-copy">The proposed paid pilot covers one report and agreed public or synthetic sources. The scope, price, and delivery date would be agreed before work begins.</p>
+    <p class="example-copy"><strong>Design example only.</strong> This is separate from Bokjiro’s resident help screens. There is no upload here; do not send medical bills, personal records, or confidential files.</p>
   </section>
 
   <article class="entry essay pinned" id="ekg-2026-12-03-medicare-medigap" aria-labelledby="ekg-2026-12-03-medicare-medigap-h">
