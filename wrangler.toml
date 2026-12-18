@@ -1,0 +1,20 @@
+# Ballot box on the existing Pages project.
+# Static doors stay in public/. Functions live in functions/.
+# This file is the source of truth for the git-connected Pages project.
+# The only dashboard secret is BALLOT_SEAL_KEY.
+
+name = "intellicair"
+compatibility_date = "2025-09-01"
+pages_build_output_dir = "public"
+
+[[d1_databases]]
+binding = "BALLOT_DB"
+database_name = "somang-ballot-box"
+database_id = "cb43b065-f3e5-44df-b3ac-f71ae2645171"
+migrations_dir = "migrations"
+
+# Placeholders. Operator pages fail closed until these are filled in.
+# They are not secrets. BALLOT_SEAL_KEY stays a dashboard secret.
+[vars]
+ACCESS_TEAM_DOMAIN = ""
+ACCESS_AUD = ""
