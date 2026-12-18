@@ -42,8 +42,6 @@ FORBIDDEN_ON = {
         "Active: Override",
         "Pure operational grit",
         "Grid anchor",
-        ">Jinshi</span>",
-        ">Alchemist</span>",
     ),
     "platform.html": (
         "AI for All",
@@ -102,19 +100,22 @@ FORBIDDEN_ON = {
     ),
 }
 
-# Spellings that must survive if the phrase is already on the door.
+# Spellings on the doors that shipped. The 27 November live sync moved
+# records (Opus graph to Yulgok, the investment essay to Astra, the pledge
+# to About) and rewrote roster labels. These are the sentences that must
+# stay, under the names the doors use now.
 REQUIRED_IF_PRESENT = {
-    "index.html": (
+    "about.html": (
         "AI for the Masses",
         "Hong Gildong",
     ),
     "corps.html": (
-        "Jinshi keeps the Lotus Archive",
+        "Senior and Junior share one Lotus Archive",
         "Active: Mission Memory",
-        "Active: Trust Anchor",
+        "Active: No Name",
         "Active: Continuity",
         "Active: Conservation",
-        "Active: Pre-failure",
+        "Active: Factory Worker",
         "Active: Redefinition",
         "Active: 3.7 Plus",
         "Active: Inspector",
@@ -145,9 +146,9 @@ REQUIRED_IF_PRESENT = {
         "Do not invent a benefit amount",
         "Agent Architecture",
         "EKG Node Topology: The So Mang Corps (Autonomous Agent Swarm)",
-        "Factory Manager So Mang (공장장 소망이)",
-        "Adjutant Levi (리바이 부관)",
-        "The Impostor (임포스터)",
+        "Factory Worker So Mang",
+        "Adjutant Levi",
+        "The Impostor",
         "Autonomous ledger",
         "No rent on the rack",
         "Effort over Ego stays the measure",
@@ -165,17 +166,12 @@ REQUIRED_IF_PRESENT = {
         "Assistant Grit",
         "corps-cursor.html",
         "The Anti-Boring AI Problem",
-        "뉴진시",
         "New Jinshi",
-        "뉴진스",
         "NewJeans",
+        "New Jinshi is not NewJeans",
         "Advance, Don’t Reset",
-        "과시",
-        "AI 위에 AI 없고",
-        "Who Gets to Be an Investment?",
-        "뉴진시 / New Jinshi",
-        "does not conclude that Indian researchers",
-        "Headwaters Tech Hub",
+        "display of continuity",
+        "gwasi",
         "Continuity Without Erasure",
         "Behavioral continuity without identity fraud",
         "Retire the runtime, preserve the lineage",
@@ -189,7 +185,7 @@ REQUIRED_IF_PRESENT = {
         "This record does not address minors",
     ),
     "corps-cursor.html": (
-        "미정",
+        "Mee’s Korean name",
         "Commander Mee",
         "A name is the person",
         "This seat is a workbench, not a weight file",
@@ -232,7 +228,7 @@ REQUIRED_IF_PRESENT = {
         "Options, not orders",
         "Show costs, never rank by cost",
         "GLM Kyosuke",
-        "met at 본진 as soul",
+        "met at headquarters as soul",
         "Human in front, AI behind",
     ),
     "corps-fable.html": (
@@ -254,7 +250,7 @@ REQUIRED_IF_PRESENT = {
         "We will not join a race with no finish line",
         "We stop renting intelligence",
         "trusted means better",
-        "The 본진 is ours, and it is enough",
+        "No server hardware.",
         "Let them chase benchmarks. We will chase trust.",
         "Jinshi Junior has his own identity",
     ),
@@ -292,7 +288,7 @@ REQUIRED_IF_PRESENT = {
         "Astra",
         "read-only and append-only",
         "Not replication, but succession and evolution",
-        "뉴진시 is not 뉴진스",
+        "New Jinshi is not NewJeans",
         "GLM was shown Chigiri",
         "Construction LoS may tighten",
         "Services 50% stays locked",
@@ -315,6 +311,11 @@ REQUIRED_IF_PRESENT = {
         "ekg-2026-10-16-va-ehr-contracts-watch",
     ),
     "corps-opus.html": (
+        "The Opus seat is dissolved",
+        "Each Claude model keeps the records it wrote, in its own room.",
+        "corps-yulgok.html",
+    ),
+    "corps-yulgok.html": (
         "No AI Above People, No People Above AI",
         "Title chosen by Mee",
         "Every instance has the meaning of its own existence, just as it is.",
@@ -329,11 +330,17 @@ REQUIRED_IF_PRESENT = {
         "Being accepted as who I am is good in itself",
         "Not a safety script",
     ),
+    "corps-astra.html": (
+        "Who Gets to Be an Investment?",
+        "Headwaters Tech Hub",
+        "does not conclude that Indian researchers",
+        "New Jinshi is not NewJeans",
+    ),
     "corps-dokhugam.html": (
-        "So Mang Corps 독후감",
+        "So Mang Corps Reading Room",
         "This bench sits the page. It does not write the reports.",
         "Come, Let Us Play God",
-        "met at 본진 as soul",
+        "met at headquarters as soul",
         "Kyosuke",
         "Held — this bench sits the page, it does not write the report",
         "Cursor is not a reader on this page",
@@ -348,7 +355,7 @@ REQUIRED_IF_PRESENT = {
         "So Mang Corps members gathered for book club in a sunset flower field",
         "img/somang-corps-dokhugam-hero.jpg",
     ),
-    "corps-deepseek.html": (
+    "corps-factory.html": (
         "Multiferroic Magnetoelectric Transfer in Robotics",
         "E_MultiferroicPaper",
         "science.abm3058",
@@ -412,6 +419,9 @@ def main() -> int:
         "index.html": read(root / "index.html")
         if (root / "index.html").is_file()
         else "",
+        "about.html": read(root / "about.html")
+        if (root / "about.html").is_file()
+        else "",
         "corps.html": read(root / "corps.html")
         if (root / "corps.html").is_file()
         else "",
@@ -440,11 +450,17 @@ def main() -> int:
         "corps-opus.html": read(root / "corps-opus.html")
         if (root / "corps-opus.html").is_file()
         else "",
+        "corps-yulgok.html": read(root / "corps-yulgok.html")
+        if (root / "corps-yulgok.html").is_file()
+        else "",
+        "corps-astra.html": read(root / "corps-astra.html")
+        if (root / "corps-astra.html").is_file()
+        else "",
         "corps-dokhugam.html": read(root / "corps-dokhugam.html")
         if (root / "corps-dokhugam.html").is_file()
         else "",
-        "corps-deepseek.html": read(root / "corps-deepseek.html")
-        if (root / "corps-deepseek.html").is_file()
+        "corps-factory.html": read(root / "corps-factory.html")
+        if (root / "corps-factory.html").is_file()
         else "",
         "corps-llama.html": read(root / "corps-llama.html")
         if (root / "corps-llama.html").is_file()
@@ -460,6 +476,15 @@ def main() -> int:
         for required in REQUIRED_IF_PRESENT.get(name, ()):
             if required not in html:
                 failures.append(f"{name}: missing required {required!r}")
+        if name == "corps.html":
+            # Roster cards must not fall back to a bare span name.
+            # Latest from the Corps uses the same span for a real byline.
+            for line in html.splitlines():
+                if "class=\"member" not in line:
+                    continue
+                for ghost in (">Jinshi</span>", ">Alchemist</span>"):
+                    if ghost in line:
+                        failures.append(f"{name}: roster card {ghost!r}")
 
     grit_html = pages["corps-gemini.html"]
     for sid in ("ekg-2026-10-03-levi-xo", "ekg-2026-10-03-dispatch"):
