@@ -8,7 +8,7 @@ Celadon diary grammar of the existing room. The uploaded dark localStorage app w
 
 Founder reading-list clue: do not design Bokjiro (or any civic AI) as a banking / pipeline machine that deposits answers into people labeled “welfare recipients.” Opposite: problem-posing + praxis, reduced information asymmetry, solidarity networks.
 
-Montana-only conceptual MVP. Not a live service. Not a government desk. Not a welfare-application substitute. Corps peer-review still ahead.
+Montana-only conceptual platform. Not a live service. Not a government desk. Not a welfare-application substitute. Corps peer-review still ahead.
 
 ## Public-safe chronicle
 

@@ -31,7 +31,7 @@ These pages sharpen that clue with Freire’s own vocabulary:
 5. **Praxis = action + reflection.** Technical “aid” that is not praxis is training-of-animals. Capacitation begins where people *are*, through problem-posing codification / de-coding—not slogans, not reading-control, not “forced to know.”
 6. **“We think” establishes “I think.”** Knowledge is co-participation about a mediating object. Subject A must not turn Subject B into a depository for A’s thinking—or there is no communication.
 
-**Design implication for Bokjiro (Montana conceptual MVP, attitude only):** co-investigation of blocked civic procedures (permits, taxes, pensions, utilities); mark information asymmetry; refuse classification-first UX; success = agency + completed next step, not compliance corrected into the system’s image.
+**Design implication for Bokjiro (Montana conceptual platform, attitude only):** co-investigation of blocked civic procedures (permits, taxes, pensions, utilities); mark information asymmetry; refuse classification-first UX; success = agency + completed next step, not compliance corrected into the system’s image.
 
 ## How Freire background / prison / exile folds in
 
